@@ -2,6 +2,8 @@
 
 Cloudflare Workers + D1 version of the Terminal Management system.
 
+Online application: https://terminal-management-cloudflare.carpioerwin909.workers.dev
+
 Includes administrator dashboard, staff accounts, market and stall setup, unified admin parking management, separate Parking A and Parking B staff workspaces, terminal fees, market collections, bus monitoring, bus/van fees, reports, notifications, announcements, and connected settings.
 
 ## Development
