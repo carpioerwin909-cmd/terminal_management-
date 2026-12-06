@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+private-data/
+*.sqlite*
+*.db
+*.log
+seed-private.sql
+migration-private.sql
+initial-passwords*
+scripts/browser-test.cjs
