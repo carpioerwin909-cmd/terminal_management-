@@ -2,7 +2,7 @@
 
 Cloudflare Workers + D1 version of the Terminal Management system.
 
-Online application: https://terminal-management-cloudflare.carpioerwin909.workers.dev
+Online application: https://terminal-management.carpioerwin909.workers.dev
 
 Includes administrator dashboard, staff accounts, market and stall setup, unified admin parking management, separate Parking A and Parking B staff workspaces, terminal fees, market collections, bus monitoring, bus/van fees, reports, notifications, announcements, and connected settings.
 
@@ -21,12 +21,12 @@ Run npm run check and npm test before deploying.
 
 ## Deployment
 
-The Worker name is terminal-management-cloudflare. Its D1 binding is DB. Static assets are served from public/. No PHP server or running laptop is required after deployment.
+The Worker name is terminal-management. Its D1 binding is DB. Static assets are served from public/. No PHP server or running laptop is required after deployment.
 
 Run wrangler login, npm run db:remote, then npm run deploy.
 
 To deploy automatically from GitHub, connect this repository in Cloudflare:
-Workers & Pages → terminal-management-cloudflare → Settings → Builds → Connect.
+Workers & Pages → terminal-management → Settings → Builds → Connect.
 Choose the main branch, root directory /, build command npm run check, deploy command npx wrangler deploy. Authorize Cloudflare’s GitHub integration for this repository if prompted. Keep database migrations separate and reviewed.
 
 ## Online database
