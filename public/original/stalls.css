@@ -1,0 +1,127 @@
+
+:root { --nm-primary:#a9002b; --nm-primary-dark:#860023; --nm-text:#1d2c44; --nm-muted:#76839a; --nm-line:#e6eaf1; --nm-bg:#f5f7fb; --nm-shadow:0 4px 18px rgba(18,32,60,.045); }
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--nm-bg);color:var(--nm-text)}
+.content{flex:1;min-width:0}
+.manage-stalls-page{max-width:1900px;margin:0 auto;padding:19px clamp(14px,2vw,28px) 38px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--nm-text)}
+/* Clean standalone page heading (no duplicate shared admin header). */
+.manage-stalls-page .page-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 18px;margin-bottom:17px;background:#fff;border:1px solid var(--nm-line);border-radius:12px;box-shadow:0 3px 12px rgba(21,34,63,.035);overflow:hidden}
+.manage-stalls-page .page-heading:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--nm-primary)}
+.manage-stalls-page .page-heading-main{flex:1;min-width:0}
+.manage-stalls-page .eyebrow{margin:0 0 5px;display:flex;align-items:center;gap:7px;color:var(--nm-primary);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.manage-stalls-page .eyebrow i{font-size:12px}
+.manage-stalls-page .page-heading h1{margin:0;color:#17233b;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.manage-stalls-page .page-heading p{margin:5px 0 0;color:var(--nm-muted);font-size:11px;line-height:1.45}
+.manage-stalls-page .heading-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.manage-stalls-page .heading-date{display:inline-flex;align-items:center;gap:8px;min-height:39px;padding:9px 11px;background:#fafbfc;border:1px solid var(--nm-line);border-radius:8px;color:#43516b;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.manage-stalls-page .heading-date i{color:var(--nm-primary);font-size:13px}
+.manage-stalls-page .heading-separator{color:#c1cbd7;font-weight:400}
+.manage-stalls-page .btn-heading{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:0 13px;border-radius:8px;background:var(--nm-primary);color:#fff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap;transition:.16s}
+.manage-stalls-page .btn-heading:hover{background:var(--nm-primary-dark);color:#fff}
+.manage-stalls-page .section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px 1px}
+.manage-stalls-page .section-heading strong{color:#1b2940;font-size:12px;font-weight:800}
+.manage-stalls-page .section-heading small{color:#8a96a9;font-size:10px}
+/* Match the compact 5-card strip on Passenger / Parking Records pages. */
+.manage-stalls-page .summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 19px}
+.manage-stalls-page .summary-card{position:relative;display:flex;align-items:flex-start;gap:9px;min-width:0;min-height:93px;padding:13px 12px 11px;background:#fff;border:1px solid var(--nm-line);border-radius:11px;box-shadow:0 3px 12px rgba(21,34,63,.035);overflow:hidden;transition:box-shadow .16s,transform .16s}
+.manage-stalls-page .summary-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#e9edf2}
+.manage-stalls-page .summary-card:nth-child(1):before,.manage-stalls-page .summary-card:nth-child(4):before{background:var(--nm-primary)}
+.manage-stalls-page .summary-card:hover{transform:translateY(-2px);box-shadow:0 11px 25px rgba(21,34,63,.075)}
+.manage-stalls-page .summary-card>div:last-child{min-width:0;flex:1}
+.manage-stalls-page .summary-icon{flex:0 0 34px;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:16px}
+.manage-stalls-page .summary-icon.purple{background:#fce9ef;color:var(--nm-primary)}
+.manage-stalls-page .summary-icon.green{background:#e6f7ef;color:#18a268}
+.manage-stalls-page .summary-icon.orange{background:#fff2df;color:#d98614}
+.manage-stalls-page .summary-icon.blue{background:#eef0fe;color:#6760b8}
+.manage-stalls-page .summary-icon.cyan{background:#e7f5f8;color:#148ba3}
+.manage-stalls-page .summary-label{margin:1px 0 4px;color:#67758b;font-size:10px;font-weight:700;line-height:1.4}
+.manage-stalls-page .summary-value{margin:0;color:#19263e;font-size:20px;line-height:1.1;font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.manage-stalls-page .summary-note{margin-top:7px;color:#8793a5;font-size:9px;line-height:1.4}
+/* Data grid keeps the night-market list and side registration form. */
+.manage-stalls-page .content-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);align-items:stretch;gap:16px}
+.manage-stalls-page .content-grid>div{min-width:0}
+/* Stretch Registered Stalls down to the bottom of the Note card on the right. */
+.manage-stalls-page .content-grid>.panel:first-child{display:flex;flex-direction:column;min-height:0}
+.manage-stalls-page .content-grid>.panel:first-child>.panel-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.manage-stalls-page .content-grid>.panel:first-child .table-shell{flex:1;min-height:0;overflow-x:auto;overflow-y:auto}
+.manage-stalls-page .content-grid>.panel:first-child .table-footer{margin-top:auto;flex-shrink:0}
+
+.manage-stalls-page .panel{min-width:0;overflow:hidden;background:#fff;border:1px solid var(--nm-line);border-radius:13px;box-shadow:var(--nm-shadow)}
+.manage-stalls-page .panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:14px 18px;background:#fff;border-bottom:1px solid #edf0f5}
+.manage-stalls-page .panel-title{display:flex;align-items:center;gap:9px;margin:0;color:#1c2940;font-size:13px;font-weight:800}
+.manage-stalls-page .panel-title i{font-size:15px;color:var(--nm-primary)}
+.manage-stalls-page .panel-subtitle{margin:4px 0 0;color:#8592a6;font-size:10px}
+.manage-stalls-page .panel-body{padding:17px 18px}
+.manage-stalls-page .table-panel-header{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.manage-stalls-page .tools{display:grid;grid-template-columns:minmax(160px,1fr) 135px auto;gap:9px;width:100%}
+.manage-stalls-page .search-wrap{position:relative;min-width:0}
+.manage-stalls-page .search-wrap i{position:absolute;top:50%;right:12px;transform:translateY(-50%);pointer-events:none;color:#8996aa;font-size:13px}
+.manage-stalls-page .search-wrap input{padding-right:33px}
+.manage-stalls-page .form-control,.manage-stalls-page .form-select{min-height:36px;border:1px solid #dfe5ee;border-radius:8px;color:#293953;background:#fff;font-size:11px}
+.manage-stalls-page .form-control:focus,.manage-stalls-page .form-select:focus{border-color:var(--nm-primary);box-shadow:0 0 0 3px rgba(169,0,43,.08)}
+.manage-stalls-page .btn-export{height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe5ee;border-radius:8px;background:#fff;color:#44536b;font-size:10px;font-weight:800;white-space:nowrap}
+.manage-stalls-page .btn-export:hover{background:#fafbfe;border-color:#ccd3df}
+.manage-stalls-page .table-shell{overflow-x:auto;border:1px solid #e9edf3;border-radius:9px}
+.manage-stalls-page .stalls-table{min-width:760px;width:100%;margin:0;border-collapse:collapse}
+.manage-stalls-page .stalls-table thead th{padding:12px 10px;border:0;border-bottom:1px solid #e7ebf2;white-space:nowrap;background:#fafbfe;color:#617089;font-size:10px;font-weight:800;letter-spacing:.02em}
+.manage-stalls-page .stalls-table tbody td{padding:11px 10px;vertical-align:middle;border-color:#edf0f5;color:#3c4b64;font-size:10px}
+.manage-stalls-page .stalls-table tbody tr:last-child td{border-bottom:0}
+.manage-stalls-page .stalls-table tbody tr:hover td{background:#fdf9fa}
+.manage-stalls-page .stall-number{display:inline-flex;align-items:center;padding:5px 8px;border:1px solid #f0d7e0;background:#fff3f6;color:#912342;border-radius:6px;font-size:10px;font-weight:800;white-space:nowrap}
+.manage-stalls-page .owner-name{color:#22314a;font-weight:700}
+.manage-stalls-page .amount-cell{color:#27354c;font-weight:800;white-space:nowrap}
+.manage-stalls-page .status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:800;white-space:nowrap}
+.manage-stalls-page .status-badge:before{content:"";display:block;width:6px;height:6px;border-radius:50%}
+.manage-stalls-page .status-active{background:#e8f7ee;color:#139154}
+.manage-stalls-page .status-active:before{background:#16b364}
+.manage-stalls-page .status-inactive{background:#ffe9ee;color:#cf4662}
+.manage-stalls-page .status-inactive:before{background:#ec5973}
+.manage-stalls-page .action-group{display:flex;align-items:center;gap:6px}
+.manage-stalls-page .action-btn{width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid #dfe5ee;border-radius:7px;color:#526078;background:#fff;text-decoration:none;font-size:13px;transition:.15s}
+.manage-stalls-page .action-btn:hover{border-color:#e9bccb;background:#fff4f7;color:var(--nm-primary)}
+.manage-stalls-page .action-btn.delete{border-color:#f3d8e0;background:#fff7f9;color:#c63458}
+.manage-stalls-page .action-btn.delete:hover{background:#ffeff3;color:#ac2344}
+.manage-stalls-page .table-footer{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:13px 0 0;color:#76849a;font-size:10px}
+.manage-stalls-page .pagination-custom{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.manage-stalls-page .page-button{min-width:29px;height:29px;padding:0 8px;border:1px solid #e0e6ef;border-radius:7px;background:#fff;color:#42506b;font-size:10px;font-weight:700}
+.manage-stalls-page .page-button.active{border-color:var(--nm-primary);background:var(--nm-primary);color:#fff}
+.manage-stalls-page .page-button:disabled{opacity:.45}
+/* Registration side panel */
+.manage-stalls-page .form-panel{scroll-margin-top:16px}
+.manage-stalls-page .form-panel .panel-body{padding:18px}
+.manage-stalls-page .form-title{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:13px;font-weight:800;color:#19283f}
+.manage-stalls-page .form-title i{color:var(--nm-primary);font-size:15px}
+.manage-stalls-page .form-description{margin:0 0 17px;color:#8591a4;font-size:10px;line-height:1.6}
+.manage-stalls-page .form-label{margin-bottom:6px;font-size:10px;font-weight:800;color:#3e4c64}
+.manage-stalls-page .form-panel .mb-3{margin-bottom:13px!important}
+.manage-stalls-page .form-panel .form-control,.manage-stalls-page .form-panel .form-select{min-height:39px;font-size:11px}
+.manage-stalls-page .btn-add{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:39px;margin-top:8px;border:0;border-radius:8px;background:var(--nm-primary);color:#fff;font-size:11px;font-weight:800;transition:.15s}
+.manage-stalls-page .btn-add:hover{background:var(--nm-primary-dark)}
+.manage-stalls-page .btn-reset{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:36px;margin-top:10px;border:1px solid #dfe5ee;border-radius:8px;color:#60708a;background:#fff;font-size:10px;font-weight:800}
+.manage-stalls-page .btn-reset:hover{background:#f8f9fc}
+.manage-stalls-page .note-card{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:13px 14px;border:1px solid #e5e9f1;border-radius:10px;background:#fff;color:#60708a}
+.manage-stalls-page .note-card>i{font-size:16px;color:var(--nm-primary)}
+.manage-stalls-page .note-card strong{display:block;margin-bottom:4px;font-size:11px;color:#293952}
+.manage-stalls-page .note-card p{margin:0;font-size:10px;line-height:1.6}
+.manage-stalls-page .alert{border:0;border-radius:9px;font-size:12px;padding:12px 14px}
+/* Edit modal is outside the page container; use a dedicated class to avoid changing the sidebar. */
+.nm-edit-modal{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.nm-edit-modal .modal-content{border:0;border-radius:14px;box-shadow:0 25px 75px rgba(21,34,60,.22);overflow:hidden}
+.nm-edit-modal .modal-header{padding:16px 19px;border-bottom:1px solid #ecf0f5;background:#fff}
+.nm-edit-modal .modal-title{font-size:15px;font-weight:800;color:#19283f}
+.nm-edit-modal .modal-body{padding:18px 19px}
+.nm-edit-modal .modal-footer{padding:14px 19px;border-top:1px solid #edf0f5}
+.nm-edit-modal .form-label{color:#3c4a62;font-size:11px;font-weight:800}
+.nm-edit-modal .form-control,.nm-edit-modal .form-select{min-height:39px;border:1px solid #dfe5ee;border-radius:8px;font-size:12px}
+.nm-edit-modal .form-control:focus,.nm-edit-modal .form-select:focus{border-color:var(--nm-primary);box-shadow:0 0 0 3px rgba(169,0,43,.08)}
+.nm-edit-modal .btn-primary{border-color:var(--nm-primary);background:var(--nm-primary);font-size:12px;font-weight:800}
+.nm-edit-modal .btn-primary:hover{border-color:var(--nm-primary-dark);background:var(--nm-primary-dark)}
+.nm-edit-modal .summary-note{font-size:10px;color:#8390a5}
+@media(max-width:1470px){.manage-stalls-page .content-grid{grid-template-columns:minmax(0,1fr) 305px}.manage-stalls-page .tools{grid-template-columns:minmax(140px,1fr) 130px auto}}
+@media(max-width:1270px){
+.manage-stalls-page .content-grid{align-items:start}
+.manage-stalls-page .content-grid>.panel:first-child .table-shell{flex:0 1 auto;overflow-x:auto}
+}
+@media(max-width:1270px){.manage-stalls-page .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.manage-stalls-page .content-grid{grid-template-columns:1fr}.manage-stalls-page .content-grid>div:last-child{display:grid;grid-template-columns:minmax(280px,1fr) minmax(220px,.7fr);gap:14px;align-items:start}.manage-stalls-page .note-card{margin-top:0}}
+@media(max-width:850px){.manage-stalls-page .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.manage-stalls-page .page-heading{flex-direction:column;align-items:stretch}.manage-stalls-page .heading-meta{justify-content:space-between}}
+@media(max-width:650px){.manage-stalls-page{padding:13px 12px 28px}.manage-stalls-page .page-heading{padding:13px 15px}.manage-stalls-page .page-heading h1{font-size:20px}.manage-stalls-page .summary-grid{gap:8px}.manage-stalls-page .summary-card{padding:12px 10px}.manage-stalls-page .summary-value{font-size:18px}.manage-stalls-page .content-grid>div:last-child{grid-template-columns:1fr}.manage-stalls-page .table-panel-header{padding:14px}.manage-stalls-page .panel-body{padding:13px}.manage-stalls-page .tools{grid-template-columns:1fr 1fr}.manage-stalls-page .tools .search-wrap{grid-column:1/-1}.manage-stalls-page .table-footer{flex-direction:column;align-items:flex-start}.manage-stalls-page .heading-date{flex:1;justify-content:center}}

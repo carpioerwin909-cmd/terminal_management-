@@ -1,0 +1,133 @@
+
+:root{
+  --nm-primary:#a9002b;--nm-primary-dark:#870022;
+  --nm-ink:#18263f;--nm-muted:#77849a;--nm-border:#e6ebf2;
+  --nm-bg:#f5f7fb;--nm-shadow:0 4px 18px rgba(20,35,64,.045)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--nm-bg);color:var(--nm-ink)}
+.content{flex:1;min-width:0}
+.night-records-page{max-width:1900px;margin:0 auto;padding:19px clamp(14px,2vw,28px) 38px;color:var(--nm-ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.night-records-page .page-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px;padding:14px 18px;border:1px solid var(--nm-border);border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(21,34,63,.035);overflow:hidden}
+.night-records-page .page-heading:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--nm-primary)}
+.night-records-page .page-heading-main{min-width:0;flex:1}
+.night-records-page .eyebrow{display:flex;align-items:center;gap:7px;margin:0 0 5px;color:var(--nm-primary);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.night-records-page .eyebrow i{font-size:12px}
+.night-records-page .page-heading h1{margin:0;color:#17233b;font-size:22px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
+.night-records-page .page-heading p{margin:5px 0 0;color:var(--nm-muted);font-size:11px;line-height:1.45}
+.night-records-page .heading-meta{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.night-records-page .heading-date{display:flex;align-items:center;gap:8px;padding:9px 11px;min-height:39px;background:#fafbfc;border:1px solid var(--nm-border);border-radius:8px;color:#43516b;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.night-records-page .heading-date i{color:var(--nm-primary);font-size:13px}
+.night-records-page .section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 1px 9px}
+.night-records-page .section-heading strong{color:#1b2940;font-size:12px;font-weight:800}
+.night-records-page .section-heading small{color:#8794a8;font-size:10px}
+/* Compact five-card overview, matching Parking A and Parking B Records. */
+.night-records-page .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:19px}
+.night-records-page .stat{position:relative;display:flex;align-items:flex-start;gap:9px;min-width:0;min-height:93px;padding:13px 12px 11px;border:1px solid var(--nm-border);border-radius:11px;background:#fff;box-shadow:0 3px 12px rgba(21,34,63,.035);overflow:hidden;transition:transform .16s,box-shadow .16s}
+.night-records-page .stat:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#e9edf2}
+.night-records-page .stat:nth-child(1):before,.night-records-page .stat:nth-child(5):before{background:var(--nm-primary)}
+.night-records-page .stat:hover{transform:translateY(-2px);box-shadow:0 11px 25px rgba(21,34,63,.075)}
+.night-records-page .stat>div:last-child{min-width:0;flex:1}
+.night-records-page .stat-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:9px;font-size:16px}
+.night-records-page .stat-icon.purple{color:var(--nm-primary);background:#fce9ef}
+.night-records-page .stat-icon.green{color:#159d64;background:#e6f7ef}
+.night-records-page .stat-icon.blue{color:#2865cb;background:#eaf1ff}
+.night-records-page .stat-icon.orange{color:#d48616;background:#fff2df}
+.night-records-page .stat-icon.cyan{color:#168ca2;background:#e7f5f8}
+.night-records-page .stat-label{margin:1px 0 4px;color:#67758b;font-size:10px;font-weight:700;line-height:1.4}
+.night-records-page .stat-value{margin:0;color:#19263e;font-size:20px;line-height:1.13;font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.night-records-page .stat-note{margin-top:7px;color:#8793a5;font-size:9px;line-height:1.4}
+/* A normal scrolling page rather than locked and nested scrolling sections. */
+.night-records-page .layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.9fr);gap:17px;align-items:start;margin-bottom:18px}
+.night-records-page .layout>div:first-child{min-width:0}
+.night-records-page .side{display:flex;flex-direction:column;gap:13px;min-width:0}
+.night-records-page .panel{min-width:0;border:1px solid var(--nm-border);border-radius:13px;background:#fff;box-shadow:var(--nm-shadow);overflow:hidden}
+.night-records-page .panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:57px;padding:14px 17px;border-bottom:1px solid #edf0f5;background:#fff}
+.night-records-page .panel-title{display:flex;align-items:center;gap:9px;margin:0;color:#1c2940;font-size:13px;font-weight:800;letter-spacing:-.015em}
+.night-records-page .panel-title i{color:var(--nm-primary);font-size:15px}
+.night-records-page .panel-body{padding:16px 17px}
+.night-records-page .filters{display:grid;grid-template-columns:125px minmax(160px,1fr) 145px auto;align-items:center;gap:9px;padding:12px 13px;margin-bottom:13px;border:1px solid var(--nm-border);border-radius:11px;background:#fff;box-shadow:var(--nm-shadow)}
+.night-records-page .form-control,.night-records-page .form-select{min-height:36px;height:36px;border:1px solid #dfe5ee;border-radius:8px;color:#293953;font-size:11px;background:#fff}
+.night-records-page .form-control:focus,.night-records-page .form-select:focus{border-color:var(--nm-primary);box-shadow:0 0 0 3px rgba(169,0,43,.08)}
+.night-records-page .form-control[readonly]{color:#66758b;background:#f9fafc;cursor:default}
+.night-records-page .btn-filter{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #eed1d9;border-radius:8px;background:#fff3f6;color:var(--nm-primary);font-size:11px;font-weight:800;white-space:nowrap}
+.night-records-page .btn-filter:hover{background:#fce4eb}
+.night-records-page .table-shell{overflow-x:auto;border:1px solid #e9edf3;border-radius:9px}
+.night-records-page .records-table{width:100%;min-width:980px;margin:0;border-collapse:collapse}
+.night-records-page .records-table thead th{padding:12px 11px;border:0;border-bottom:1px solid #e7ebf2;background:#fafbfe;color:#617089;font-size:10px;letter-spacing:.02em;font-weight:800;white-space:nowrap}
+.night-records-page .records-table tbody td{padding:11px;border-color:#edf0f5;vertical-align:middle;color:#3c4b64;font-size:10px}
+.night-records-page .records-table tbody tr:last-child td{border-bottom:0}
+.night-records-page .records-table tbody tr:hover td{background:#fdf9fa}
+.night-records-page .records-table tbody td:first-child strong{display:inline-block;padding:5px 8px;border-radius:6px;color:#8d2042;background:#fff0f4;font-size:10px;font-weight:800}
+.night-records-page .status{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;font-size:9px;font-weight:800}
+.night-records-page .status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.night-records-page .paid{color:#128d56;background:#e7f7ed}
+.night-records-page .absent{color:#c8435c;background:#fff0f2}
+.night-records-page .unpaid{color:#697587;background:#eff2f6}
+.night-records-page .vacant{color:#a7731d;background:#fff5df}
+.night-records-page .footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;color:#76849a;font-size:10px}
+.night-records-page .pages{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.night-records-page .page-btn{min-width:29px;height:29px;padding:0 7px;border:1px solid #e0e6ef;border-radius:7px;background:#fff;color:#42506b;font-size:10px;font-weight:700}
+.night-records-page .page-btn.active{border-color:var(--nm-primary);background:var(--nm-primary);color:#fff}
+.night-records-page .page-btn:disabled{opacity:.45}
+.night-records-page .chart-wrap{position:relative;width:154px;height:154px;margin:3px auto 16px}
+.night-records-page .chart-center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.night-records-page .chart-center div{text-align:center;color:#7b899f;font-size:10px}
+.night-records-page .chart-center strong{display:block;margin-top:3px;color:#19263e;font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.night-records-page .legend{display:flex;flex-direction:column;gap:10px}
+.night-records-page .legend-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:8px;color:#495872;font-size:10px}
+.night-records-page .dot{width:8px;height:8px;border-radius:50%}
+.night-records-page .legend-row strong{color:#20304b;font-size:10px;overflow-wrap:anywhere}
+.night-records-page .quick{border:1px solid #e9edf3;border-radius:9px;overflow:hidden}
+.night-records-page .quick-row{display:flex;justify-content:space-between;gap:8px;padding:10px 11px;border-bottom:1px solid #edf0f5;color:#718098;font-size:10px}
+.night-records-page .quick-row:last-child{border-bottom:0}
+.night-records-page .quick-row strong{color:#20304b;font-weight:800;text-align:right}
+.night-records-page .action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:37px;width:100%;padding:7px 11px;border-radius:8px;text-decoration:none;font-size:11px;font-weight:800}
+.night-records-page .action.clear{border:1px solid #f1d0d8;color:#a72b47;background:#fff5f7}
+.night-records-page .action.clear:hover{background:#ffedf1}
+.night-records-page .action.export{margin-top:8px;border:1px solid #e0e6ef;color:#43516b;background:#fff}
+.night-records-page .action.export:hover{background:#f8fafc}
+.night-records-page .note{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border:1px solid #e6eaf1;border-radius:10px;color:#6e7b90;background:#f8fafc;font-size:10px;line-height:1.65}
+.night-records-page .note i{color:var(--nm-primary);font-size:16px}
+.night-records-page .folder-panel{margin-top:0}
+.night-records-page .folder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.night-records-page .folder-item{min-width:0}
+.night-records-page .folder{height:100%;min-height:133px;padding:13px;border:1px solid #e4e9f1;border-radius:10px;background:#fff;transition:border-color .16s,box-shadow .16s}
+.night-records-page .folder:hover{border-color:#eac6d0;box-shadow:0 7px 17px rgba(40,40,65,.05)}
+.night-records-page .folder-open{cursor:pointer}
+.night-records-page .folder-top{display:flex;align-items:center;gap:9px}
+.night-records-page .folder-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:8px;background:#fff2dc;color:#d28a20;font-size:17px}
+.night-records-page .folder-date{color:#1b2940;font-size:11px;font-weight:800}
+.night-records-page .folder-sub{margin-top:3px;color:#8996a8;font-size:9px}
+.night-records-page .folder-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid #edf0f5}
+.night-records-page .folder-stat{text-align:center;min-width:0}
+.night-records-page .folder-stat strong{display:block;color:#20304b;font-size:11px;font-weight:800;overflow-wrap:anywhere}
+.night-records-page .folder-stat span{display:block;margin-top:4px;color:#8996a8;font-size:9px}
+.night-records-page .delete-folder{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:32px;margin-top:12px;padding:6px 9px;border:1px solid #f2d2dc;border-radius:7px;background:#fff6f8;color:#aa2945;text-decoration:none;font-size:10px;font-weight:700}
+.night-records-page .delete-folder:hover{color:#8e1a35;background:#fff0f4}
+.night-records-page .empty{padding:27px 12px;text-align:center;color:#8190a5;font-size:11px}
+/* Modal dialogs are outside page-wrap, so style locally via a named class. */
+.night-records-modal .modal-content{border:0;border-radius:13px;box-shadow:0 24px 70px rgba(15,23,42,.2);overflow:hidden}
+.night-records-modal .modal-header{padding:17px 19px;border-bottom:1px solid #edf0f5}
+.night-records-modal .modal-title{display:flex;align-items:center;gap:8px;color:#18263f;font-size:15px;font-weight:800}
+.night-records-modal .modal-body{padding:18px}
+.night-records-modal .table-shell{overflow-x:auto;border:1px solid #e9edf3;border-radius:9px}
+.night-records-modal .records-table{min-width:990px;margin-bottom:0}
+.night-records-modal .records-table thead th{padding:11px;border:0;border-bottom:1px solid #e7ebf2;background:#fafbfe;color:#617089;font-size:10px;font-weight:800}
+.night-records-modal .records-table tbody td{padding:10px 11px;border-color:#edf0f5;color:#35445f;font-size:10px;vertical-align:middle}
+/* Keep Today's Stall Records card as tall as the adjacent side column,
+   including the Note at its bottom. No content or database behavior changes. */
+.night-records-page .layout{align-items:stretch}
+.night-records-page .layout>div:first-child{display:flex;flex-direction:column;min-height:0}
+.night-records-page .layout>div:first-child>.records-panel{display:flex;flex:1 1 auto;flex-direction:column;min-height:540px}
+.night-records-page .records-panel>.panel-body{display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
+.night-records-page .records-panel .table-shell{flex:1 1 auto;min-height:250px}
+.night-records-page .records-panel .footer{flex-shrink:0}
+@media(max-width:1270px){.night-records-page .layout>div:first-child>.records-panel{min-height:400px}}
+@media(max-width:680px){.night-records-page .layout>div:first-child>.records-panel{min-height:340px}}
+@media(max-width:1500px){.night-records-page .filters{grid-template-columns:125px minmax(120px,1fr) 130px auto}.night-records-page .folder-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1270px){.night-records-page .layout{grid-template-columns:1fr}.night-records-page .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.night-records-page .side>.note{grid-column:1/-1}.night-records-page .folder-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.night-records-page .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.night-records-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.night-records-page .side{grid-template-columns:1fr}.night-records-page .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.night-records-page{padding:13px 12px 28px}.night-records-page .page-heading{flex-direction:column;align-items:stretch;padding:13px 15px}.night-records-page .heading-meta{width:100%}.night-records-page .heading-date{justify-content:center;flex:1}.night-records-page .page-heading h1{font-size:20px}.night-records-page .stats{gap:8px}.night-records-page .stat{padding:12px 10px}.night-records-page .stat-value{font-size:18px}.night-records-page .filters{grid-template-columns:1fr 1fr}.night-records-page .filters>input[type=text]{grid-column:1/-1;grid-row:1}.night-records-page .panel-head{flex-wrap:wrap;padding:13px 14px}.night-records-page .panel-body{padding:13px}.night-records-page .folder-grid{grid-template-columns:1fr}.night-records-page .footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:410px){.night-records-page .stats{grid-template-columns:1fr}.night-records-page .heading-meta{flex-wrap:wrap}.night-records-page .filters{grid-template-columns:1fr}.night-records-page .filters>input[type=text]{grid-column:auto;grid-row:auto}}

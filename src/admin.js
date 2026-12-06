@@ -19,11 +19,15 @@ export async function listResource(env,user,resource,url){
  const page=integer(url.searchParams.get('page')||1,'page',1,1000000),args=[],where=[];
  if(resource==='staff')where.push("role='Staff'");
  for(const k of['market_id','area_id'])if(def.fields.includes(k)&&url.searchParams.get(k)){where.push(k+'=?');args.push(integer(url.searchParams.get(k),k));}
+ const overviewWhere=where.length?' WHERE '+where.join(' AND '):'',overviewArgs=[...args];
+ const overview=def.fields.includes('status')?await one(env.DB,"SELECT COUNT(*) total,COALESCE(SUM(status='Active'),0) active,COALESCE(SUM(status='Inactive'),0) inactive"+(resource==='staff'?",COUNT(DISTINCT assigned_module) modules,COALESCE(SUM(substr(created_at,1,10)=?),0) registered_today":"")+" FROM "+def.table+overviewWhere,resource==='staff'?[today(),...overviewArgs]:overviewArgs):null;
+ if(def.fields.includes('status')&&url.searchParams.get('status')){const status=url.searchParams.get('status');if(!['Active','Inactive'].includes(status))fail(400,'Choose a valid status.');where.push('status=?');args.push(status);}
+ if(resource==='staff'&&url.searchParams.get('assigned_module')){const module=url.searchParams.get('assigned_module');if(!MODULES.includes(module))fail(400,'Choose a valid module.');where.push('assigned_module=?');args.push(module);}
  const search=url.searchParams.get('search')||'';
- if(search){if(new TextEncoder().encode(search).length>40)fail(400,'Search is too long.');const col=resource==='staff'?'fullname':resource==='stalls'?'registered_owner':resource==='fees'?'passenger_type':resource==='rates'?'vehicle_type':resource==='announcements'?'title':'name';where.push(col+' LIKE ?');args.push('%'+search+'%');}
+ if(search){if(new TextEncoder().encode(search).length>40)fail(400,'Search is too long.');const cols=resource==='staff'?['fullname','username','staff_id']:resource==='stalls'?['stall_number','registered_owner','category']:resource==='fees'?['passenger_type']:resource==='rates'?['vehicle_type']:resource==='announcements'?['title','message']:resource==='markets'?['market_code','name','location']:['code','name','location'];where.push('('+cols.map(col=>col+' LIKE ?').join(' OR ')+')');args.push(...cols.map(()=>'%'+search+'%'));}
  const filter=where.length?' WHERE '+where.join(' AND '):'';
  const fields=resource==='staff'?'id,staff_id,fullname,username,role,assigned_module,status,created_at,must_change_password':'*';
- return{records:await rows(env.DB,'SELECT '+fields+' FROM '+def.table+filter+' ORDER BY id DESC LIMIT 50 OFFSET ?',[...args,(page-1)*50]),count:(await one(env.DB,'SELECT COUNT(*) count FROM '+def.table+filter,args)).count,page,limit:50};
+ return{overview,records:await rows(env.DB,'SELECT '+fields+' FROM '+def.table+filter+' ORDER BY id DESC LIMIT 50 OFFSET ?',[...args,(page-1)*50]),count:(await one(env.DB,'SELECT COUNT(*) count FROM '+def.table+filter,args)).count,page,limit:50};
 }
 export async function saveResource(env,user,resource,id,b){
  admin(user);const def=resources[resource];if(!def)fail(404,'Unknown resource.');const existing=id?await one(env.DB,'SELECT * FROM '+def.table+' WHERE id=?',[id]):null;if(id&&!existing)fail(404,'Record not found.');

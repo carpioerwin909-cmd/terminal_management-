@@ -16,7 +16,7 @@ export async function ensureShift(env,user){
   return one(db,"SELECT * FROM bus_van_fee_shifts WHERE staff_id=? AND status='Open' ORDER BY id DESC LIMIT 1",[user.id]);
  }
  await run(db,"INSERT INTO shifts(staff_id,module,shift_date,start_time,status,created_at) SELECT ?,?,?,?,'Open',? WHERE NOT EXISTS(SELECT 1 FROM shifts WHERE staff_id=? AND module=? AND status='Open')",[user.id,module,day,at,at,user.id,module]);
- return one(db,"SELECT * FROM shifts WHERE staff_id=? AND module=? AND status='Open' ORDER BY id DESC LIMIT 1",[user.id,module]);
+ return one(db,"SELECT s.*,((SELECT COUNT(*)-1 FROM shifts x WHERE x.module=s.module AND x.shift_date=s.shift_date AND x.id<=s.id)%4)+1 AS shift_number FROM shifts s WHERE staff_id=? AND module=? AND status='Open' ORDER BY id DESC LIMIT 1",[user.id,module]);
 }
 export async function endShift(env,ctx,body){
  staff(ctx.user);const user=ctx.user,isBus=user.assigned_module==='Bus & Van Fee',table=isBus?'bus_van_fee_shifts':'shifts',id=integer(body.shift_id,'shift');
@@ -86,16 +86,19 @@ export function recordFilter(user,kind,url){
  }
  if(user.role==='Admin'&&url.searchParams.get('archived')!=='1')parts.push('COALESCE(r.admin_cleared,0)=0');
  if(url.searchParams.get('voided')!=='1')parts.push('r.voided_at IS NULL');
+ if(kind==='market'&&url.searchParams.get('payment_status')){const status=url.searchParams.get('payment_status');if(!['Paid','Unpaid','Absent','Vacant'].includes(status))fail(400,'Choose a valid payment status.');parts.push('r.payment_status=?');args.push(status);}
  const search=url.searchParams.get('search')||'';
- if(search){if(new TextEncoder().encode(search).length>40)fail(400,'Search must be 40 bytes or fewer.');const columns=kind==='market'?['s.stall_number','s.registered_owner','r.official_receipt']:kind==='terminal'?['r.passenger_type','r.ticket_start','r.ticket_end']:kind==='monitoring'?['r.bus_number','r.plate_number','r.route']:['r.vehicle_type','r.plate_number'];parts.push('('+columns.map(c=>c+" LIKE ?").join(' OR ')+')');args.push(...columns.map(()=>'%'+search+'%'));}
+ if(search){if(new TextEncoder().encode(search).length>40)fail(400,'Search must be 40 bytes or fewer.');const columns=kind==='market'?['s.stall_number','s.registered_owner','s.category','r.official_receipt']:kind==='terminal'?['r.passenger_type','r.ticket_start','r.ticket_end']:kind==='monitoring'?['r.bus_number','r.plate_number','r.route']:['r.vehicle_type','r.plate_number'];parts.push('('+columns.map(c=>c+" LIKE ?").join(' OR ')+')');args.push(...columns.map(()=>'%'+search+'%'));}
  return{s,where:parts.join(' AND '),args};
 }
 export async function recordList(env,user,kind,url){
- const {s,where,args}=recordFilter(user,kind,url),page=integer(url.searchParams.get('page')||1,'page',1,1000000),limit=50,join=kind==='market'?' LEFT JOIN night_market_stalls s ON s.id=r.stall_id':'',columns=kind==='market'?'r.*,s.stall_number,s.registered_owner':'r.*';
+ const {s,where,args}=recordFilter(user,kind,url),page=integer(url.searchParams.get('page')||1,'page',1,1000000),limit=50,join=kind==='market'?' LEFT JOIN night_market_stalls s ON s.id=r.stall_id':'',columns=kind==='market'?'r.*,s.stall_number,s.registered_owner,s.category':'r.*';
  const records=await rows(env.DB,'SELECT '+columns+',u.fullname staff_name FROM '+s.table+' r'+join+' LEFT JOIN users u ON u.id=r.staff_id WHERE '+where+' ORDER BY r.id DESC LIMIT ? OFFSET ?',[...args,limit,(page-1)*limit]);
  const sum=s.amount?",COALESCE(SUM(CASE WHEN "+(kind==='market'?"r.payment_status='Paid'":"1=1")+' THEN r.'+s.amount+' ELSE 0 END),0) total':'';
- const total=await one(env.DB,'SELECT COUNT(*) count'+sum+' FROM '+s.table+' r'+join+' WHERE '+where,args);
- return{records,page,limit,count:total.count,total:total.total||0};
+ const extra=kind==='parking'||kind==='terminal'?',COALESCE(SUM(r.quantity),0) quantity':kind==='monitoring'?',COALESCE(SUM(r.passenger_count),0) passengers':kind==='busvan'?",COALESCE(SUM(r.vehicle_type='Bus'),0) buses,COALESCE(SUM(r.vehicle_type='Van'),0) vans":",COALESCE(SUM(r.payment_status='Paid'),0) paid,COALESCE(SUM(r.payment_status='Unpaid'),0) unpaid,COALESCE(SUM(r.payment_status='Absent'),0) absent,COALESCE(SUM(r.payment_status='Vacant'),0) vacant";
+ const total=await one(env.DB,'SELECT COUNT(*) count'+sum+extra+' FROM '+s.table+' r'+join+' WHERE '+where,args);
+ const breakdown=kind==='terminal'&&user.role==='Admin'?await rows(env.DB,'SELECT r.passenger_type label,COALESCE(SUM(r.quantity),0) quantity,COALESCE(SUM(r.total),0) total FROM '+s.table+' r WHERE '+where+' GROUP BY r.passenger_type',args):[];
+ return{...total,breakdown,records,page,limit,count:total.count,total:total.total||0};
 }
 export async function archive(env,user,kind,b){admin(user);const s=spec(kind),day=date(b.date),where=['substr('+s.date+',1,10)=?'],args=[day];
  if(kind==='parking'&&b.area_id){where.push('area_id=?');args.push(integer(b.area_id,'area'));}
@@ -113,4 +116,18 @@ export async function notifications(env,user){
 }
 export async function readNotifications(env,user,b){admin(user);const latest=await one(env.DB,'SELECT COALESCE(MAX(id),0) id FROM staff_login_notifications');const through=Math.min(integer(b.through_id,'notification',0,Number.MAX_SAFE_INTEGER),latest.id),clear=b.action==='clear';if(!['read','clear'].includes(b.action||'read'))fail(400,'Invalid notification action.');
  const commands=[stmt(env.DB,'INSERT INTO staff_login_notification_reads(admin_id,last_seen_id,last_cleared_id) VALUES(?,?,?) ON CONFLICT(admin_id) DO UPDATE SET last_seen_id=MAX(last_seen_id,excluded.last_seen_id),last_cleared_id=MAX(last_cleared_id,excluded.last_cleared_id)',[user.id,through,clear?through:0])];if(clear)commands.push(auditStmt(env.DB,user,'Notifications cleared','Through '+through));await env.DB.batch(commands);return notifications(env,user);
+}
+
+export async function archiveList(env,user,kind,url){
+ admin(user);const s=spec(kind),parts=["(substr("+s.date+",1,10)<? OR admin_cleared=1)","voided_at IS NULL"],args=[today()];
+ for(const [k,enabled]of[['area_id',kind==='parking'],['market_id',kind==='market']])if(enabled&&url.searchParams.get(k)){parts.push(k+'=?');args.push(integer(url.searchParams.get(k),k));}
+ const where=parts.join(' AND '),day='substr('+s.date+',1,10)',page=integer(url.searchParams.get('page')||1,'page',1,1000000);
+ const amount=s.amount?",COALESCE(SUM("+ (kind==='market'?"CASE WHEN payment_status='Paid' THEN amount_paid ELSE 0 END":s.amount)+"),0) total":",COALESCE(SUM(passenger_count),0) passengers";
+ const records=await rows(env.DB,'SELECT '+day+' record_date,COUNT(*) count'+amount+' FROM '+s.table+' WHERE '+where+' GROUP BY '+day+' ORDER BY record_date DESC LIMIT 60 OFFSET ?',[...args,(page-1)*60]);
+ const count=(await one(env.DB,'SELECT COUNT(DISTINCT '+day+') count FROM '+s.table+' WHERE '+where,args)).count;
+ let open;
+ if(kind==='busvan')open=await one(env.DB,"SELECT COUNT(*) count FROM bus_van_fee_shifts WHERE status='Open'");
+ else if(kind==='parking')open=await one(env.DB,"SELECT COUNT(*) count FROM shifts WHERE status='Open' AND module IN ('Parking A','Parking B')");
+ else open=await one(env.DB,"SELECT COUNT(*) count FROM shifts WHERE status='Open' AND module=?",[s.module]);
+ return{records,count,open_shifts:open.count,page,limit:60};
 }

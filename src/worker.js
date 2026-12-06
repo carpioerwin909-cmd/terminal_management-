@@ -1,6 +1,6 @@
 import{one,rows,run,stmt,fail,settings,admin,integer,today,now,auditStmt}from'./db.js';
 import{login,authenticate,csrf,publicUser,changePassword,cookie}from'./auth.js';
-import{ensureShift,endShift,collect,invoices,recordList,archive,voidRecord,notifications,readNotifications,specs,recordFilter}from'./operations.js';
+import{archiveList,ensureShift,endShift,collect,invoices,recordList,archive,voidRecord,notifications,readNotifications,specs,recordFilter}from'./operations.js';
 import{catalog,listResource,saveResource,deleteResource,dashboard,reports,saveSettings,uploadLogo,logo}from'./admin.js';
 const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'DENY'};
 export function json(data,status=200,extra={}){return new Response(JSON.stringify(data===undefined?{ok:true}:data,(_k,v)=>v instanceof Uint8Array?Array.from(v):v),{status,headers:{...headers,...extra}});}
@@ -39,6 +39,8 @@ export default{async fetch(request,env){
   if(backup&&request.method==='GET'){admin(ctx.user);const table=backup[1];if(!backupTables.includes(table))fail(404,'Unknown table.');const offset=integer(url.searchParams.get('offset')||0,'offset',0,10000000);return json({records:await rows(env.DB,'SELECT * FROM '+table+' LIMIT 500 OFFSET ?',[offset])});}
   const record=path.match(/^\/api\/records\/([a-z]+)(?:\/(\d+)\/(void))?$/);
   if(record){if(record[2]&&request.method==='POST')return json(await voidRecord(env,ctx.user,record[1],integer(record[2],'record'),await body(request)));if(request.method==='GET')return json(await recordList(env,ctx.user,record[1],url));if(request.method==='POST')return json(await collect(request,env,ctx,record[1],await body(request)));}
+  const folder=path.match(/^\/api\/archives\/([a-z]+)$/);
+  if(folder&&request.method==='GET')return json(await archiveList(env,ctx.user,folder[1],url));
   const arch=path.match(/^\/api\/archive\/([a-z]+)$/);
   if(arch&&request.method==='POST')return json(await archive(env,ctx.user,arch[1],await body(request)));
   const resource=path.match(/^\/api\/manage\/([a-z]+)(?:\/(\d+))?$/);

@@ -1,0 +1,106 @@
+{
+  "styles": {
+    "dashboard": {
+      "source": "admin/dashboard.php",
+      "style_blocks": 1,
+      "bytes": 12222
+    },
+    "login": {
+      "source": "login.php",
+      "style_blocks": 1,
+      "bytes": 7319
+    },
+    "staff-directory": {
+      "source": "admin/manage_staff.php",
+      "style_blocks": 1,
+      "bytes": 14276
+    },
+    "markets": {
+      "source": "admin/setup_market.php",
+      "style_blocks": 1,
+      "bytes": 14070
+    },
+    "areas": {
+      "source": "assets/css/parking.css",
+      "external_stylesheet": true,
+      "bytes": 14202
+    },
+    "stalls": {
+      "source": "admin/manage_night_market_stalls.php",
+      "style_blocks": 1,
+      "bytes": 14726
+    },
+    "settings": {
+      "source": "admin/settings.php",
+      "style_blocks": 1,
+      "bytes": 3770
+    },
+    "records-terminal": {
+      "source": "admin/passenger_fee_records.php",
+      "style_blocks": 1,
+      "bytes": 14714
+    },
+    "records-parking": {
+      "source": "assets/css/parking.css",
+      "external_stylesheet": true,
+      "bytes": 14202
+    },
+    "records-market": {
+      "source": "admin/night_market_records.php",
+      "style_blocks": 1,
+      "bytes": 15395
+    },
+    "records-monitoring": {
+      "source": "admin/bus_monitoring_records.php",
+      "style_blocks": 1,
+      "bytes": 14443
+    },
+    "records-busvan": {
+      "source": "admin/bus_van_fee_records.php",
+      "style_blocks": 1,
+      "bytes": 20214
+    },
+    "reports": {
+      "source": "admin/reports.php",
+      "style_blocks": 1,
+      "bytes": 6441
+    },
+    "staff-parking_a": {
+      "source": "admin/modules/parking_a.php",
+      "style_blocks": 1,
+      "bytes": 9882
+    },
+    "staff-parking_b": {
+      "source": "admin/modules/parking_b.php",
+      "style_blocks": 1,
+      "bytes": 9864
+    },
+    "staff-passenger_fee": {
+      "source": "admin/modules/passenger_fee.php",
+      "style_blocks": 1,
+      "bytes": 8762
+    },
+    "staff-night_market": {
+      "source": "admin/modules/night_market.php",
+      "style_blocks": 1,
+      "bytes": 13100
+    },
+    "staff-bus_monitoring": {
+      "source": "admin/modules/bus_monitoring.php",
+      "style_blocks": 1,
+      "bytes": 8474
+    },
+    "staff-bus_van_fee": {
+      "source": "admin/modules/bus_van_fee.php",
+      "style_blocks": 1,
+      "bytes": 12622
+    }
+  },
+  "note": "Original PHP presentation styles only; no database records or uploaded logos.",
+  "vendor_libraries": {
+    "Bootstrap": "5.3.7 (same as original)",
+    "Bootstrap Icons": "1.11.3 (same as original)",
+    "Inter": "self-hosted original font family",
+    "Chart.js": "4.6.2"
+  }
+}

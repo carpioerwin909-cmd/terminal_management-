@@ -1,0 +1,124 @@
+
+:root{--bus-primary:#a9002b;--bus-primary-deep:#850021;--bus-text:#1a2940;--bus-muted:#728096;--bus-line:#e7ebf1;--bus-page:#f5f7fb;--bus-shadow:0 4px 18px rgba(20,35,64,.045)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bus-page);color:var(--bus-text)}
+.admin-shell{display:flex;min-height:100vh}
+.content{flex:1;min-width:0}
+.bus-records-page{width:100%;max-width:1900px;margin:auto;padding:19px clamp(14px,2vw,28px) 36px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px}
+/* A single page-level header. The shared sidebar is intentionally not restyled. */
+.bus-records-page .page-heading{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;overflow:hidden;padding:14px 18px;margin-bottom:17px;border:1px solid var(--bus-line);border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(21,34,63,.035)}
+.bus-records-page .page-heading:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bus-primary)}
+.bus-records-page .page-heading-main{flex:1;min-width:0}
+.bus-records-page .eyebrow{display:flex;align-items:center;gap:7px;margin-bottom:5px;color:var(--bus-primary);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.bus-records-page .eyebrow i{font-size:12px}
+.bus-records-page h1{margin:0;color:#17233b;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.bus-records-page .page-heading p{margin:5px 0 0;color:var(--bus-muted);font-size:11px;line-height:1.45}
+.bus-records-page .heading-meta{display:flex;align-items:center;gap:8px;flex:none}
+.bus-records-page .heading-chip{display:flex;align-items:center;gap:8px;min-height:38px;padding:9px 11px;border:1px solid var(--bus-line);border-radius:8px;background:#fafbfc;color:#43516b;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bus-records-page .heading-chip i{color:var(--bus-primary);font-size:13px}
+.bus-records-page .section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 9px 1px}
+.bus-records-page .section-heading strong{color:#1c2940;font-size:12px;font-weight:800}
+.bus-records-page .section-heading small{color:#8995a7;font-size:10px}
+/* Keep all five KPI cards small and in one row on desktop, matching Parking A/B. */
+.bus-records-page .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.bus-records-page .stat{position:relative;min-width:0;min-height:93px;overflow:hidden;display:flex;align-items:flex-start;gap:9px;padding:13px 12px 11px;border:1px solid var(--bus-line);border-radius:11px;background:#fff;box-shadow:0 3px 12px rgba(21,34,63,.035);transition:transform .15s,box-shadow .15s}
+.bus-records-page .stat:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#e9edf2}
+.bus-records-page .stat:nth-child(1):before,.bus-records-page .stat:nth-child(4):before{background:var(--bus-primary)}
+.bus-records-page .stat:hover{transform:translateY(-2px);box-shadow:0 10px 23px rgba(21,34,63,.07)}
+.bus-records-page .stat>div:last-child{flex:1;min-width:0}
+.bus-records-page .stat-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:9px;font-size:16px}
+.bus-records-page .stat-icon.blue{color:var(--bus-primary);background:#fce9ef}
+.bus-records-page .stat-icon.green{color:#19a36c;background:#e7f7ee}
+.bus-records-page .stat-icon.orange{color:#d98614;background:#fff3e1}
+.bus-records-page .stat-icon.purple{color:#7356c8;background:#f0eaff}
+.bus-records-page .stat-icon.cyan{color:#148ba3;background:#e7f5f8}
+.bus-records-page .stat-label{display:block;margin:1px 0 5px;color:#66758c;font-size:10px;font-weight:700;line-height:1.4}
+.bus-records-page .stat-value{margin:0;color:#1a2840;font-size:20px;font-weight:800;line-height:1.1;letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.bus-records-page .stat-note{margin:7px 0 0;color:#8793a5;font-size:9px;line-height:1.35}
+.bus-records-page .panel{min-width:0;overflow:hidden;border:1px solid var(--bus-line);border-radius:13px;background:#fff;box-shadow:var(--bus-shadow)}
+.bus-records-page .panel-header{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:61px;padding:14px 17px;border-bottom:1px solid #edf0f5;background:#fff}
+.bus-records-page .panel-title{display:flex;align-items:center;gap:9px;margin:0;color:#1c2940;font-size:13px;font-weight:800;letter-spacing:-.015em}
+.bus-records-page .panel-title i{color:var(--bus-primary);font-size:15px}
+.bus-records-page .panel-subtitle{display:block;margin-top:5px;color:#8b97a8;font-size:10px}
+.bus-records-page .records-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bus-records-page .search-wrap{position:relative;min-width:200px;width:265px}
+.bus-records-page .search{width:100%;height:36px;padding:0 34px 0 12px;border:1px solid #dfe5ee;border-radius:8px;outline:none;background:#fff;color:#293953;font-size:11px}
+.bus-records-page .search:focus,.bus-records-page .archive-search:focus{border-color:var(--bus-primary);box-shadow:0 0 0 3px rgba(169,0,43,.08)}
+.bus-records-page .search-wrap i{position:absolute;top:50%;right:11px;transform:translateY(-50%);color:#8996aa;font-size:13px;pointer-events:none}
+.bus-records-page .btn-reset,.bus-records-page .btn-clear{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 12px;border-radius:8px;font-size:10px;font-weight:800;white-space:nowrap}
+.bus-records-page .btn-reset{border:1px solid #e1e6ef;background:#fff;color:#53627a}
+.bus-records-page .btn-reset:hover{background:#f6f8fb}
+.bus-records-page .btn-clear{border:1px solid #f2d4dc;background:#fff6f8;text-decoration:none;color:#aa2945}
+.bus-records-page .btn-clear:hover{background:#fce8ee;color:#8e1737}
+.bus-records-page .records-body{padding:14px 17px 15px}
+.bus-records-page .table-wrap{overflow:auto;min-height:245px;border:1px solid #e9edf3;border-radius:9px;background:#fff}
+.bus-records-page .records-table{width:100%;min-width:980px;margin:0;border-collapse:collapse}
+.bus-records-page .records-table thead th{padding:12px 11px;border:0;border-bottom:1px solid #e7ebf2;background:#fafbfe;color:#617089;font-size:10px;letter-spacing:.02em;font-weight:800;white-space:nowrap}
+.bus-records-page .records-table tbody td{padding:11px;border-color:#edf0f5;border-bottom:1px solid #edf0f5;color:#3c4b64;font-size:10px;vertical-align:middle}
+.bus-records-page .records-table tbody tr:last-child td{border-bottom:0}
+.bus-records-page .records-table tbody tr:hover td{background:#fdf9fa}
+.bus-records-page .bus-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;background:#fff0f4;color:#8d2042;font-size:9px;font-weight:800;white-space:nowrap}
+.bus-records-page .plate-number{display:inline-block;padding:5px 8px;border-radius:6px;background:#f5f7fb;color:#42506b;font-size:10px;font-weight:700}
+.bus-records-page .passengers{font-weight:800;color:#18263f!important;font-variant-numeric:tabular-nums}
+.bus-records-page .staff{white-space:nowrap}
+.bus-records-page .view-record{display:grid;place-items:center;width:30px;height:30px;border:1px solid #e1e6ef;border-radius:8px;background:#fff;color:#43516b}
+.bus-records-page .view-record:hover{color:var(--bus-primary);border-color:#e9c8d1;background:#fff5f8}
+.bus-records-page .empty{padding:34px 15px!important;text-align:center!important;color:#8390a4!important;font-size:11px!important}
+.bus-records-page .records-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:33px;margin-top:12px;color:#76849a;font-size:10px}
+.bus-records-page .page-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bus-records-page .page-control{min-width:29px;height:29px;padding:0 7px;border:1px solid #e0e6ef;border-radius:7px;background:#fff;color:#42506b;font-size:10px;font-weight:700}
+.bus-records-page .page-control.active{color:#fff;border-color:var(--bus-primary);background:var(--bus-primary)}
+.bus-records-page .page-control:disabled{opacity:.45}
+.bus-records-page .bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;align-items:stretch;gap:17px;margin-top:17px}
+.bus-records-page .archive-panel .panel-body,.bus-records-page .archive-side .panel-body{padding:15px 17px}
+.bus-records-page .archive-panel{min-height:240px}
+.bus-records-page .folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.bus-records-page .folder-card{height:100%;min-height:148px;padding:13px;border:1px solid #e5e9f1;border-radius:10px;background:#fff;transition:border-color .16s,box-shadow .16s}
+.bus-records-page .folder-card:hover{border-color:#e8c4cf;box-shadow:0 7px 17px rgba(40,40,65,.05)}
+.bus-records-page .folder-open{cursor:pointer}
+.bus-records-page .folder-top{display:flex;align-items:center;gap:9px}
+.bus-records-page .folder-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:9px;background:#fff2dd;color:#cf891c;font-size:17px}
+.bus-records-page .folder-card strong{display:block;min-width:0;color:#1b2940;font-size:11px;font-weight:800}
+.bus-records-page .folder-card small{display:block;margin-top:4px;color:#8996a8;font-size:9px}
+.bus-records-page .folder-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid #edf0f5}
+.bus-records-page .folder-stat{min-width:0}
+.bus-records-page .folder-stat strong{font-size:12px}
+.bus-records-page .folder-stat span{display:block;margin-top:3px;color:#8996a8;font-size:9px}
+.bus-records-page .folder-delete{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 0;color:#b02a48;font-size:10px;font-weight:700;text-decoration:none}
+.bus-records-page .folder-delete:hover{color:#851b37;text-decoration:underline}
+.bus-records-page .archive-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f5}
+.bus-records-page .archive-item:first-child{padding-top:0}
+.bus-records-page .archive-item:last-of-type{border-bottom:none}
+.bus-records-page .archive-mini{display:grid;place-items:center;flex:0 0 33px;width:33px;height:33px;border-radius:8px;background:#fff0f4;color:var(--bus-primary);font-size:14px}
+.bus-records-page .archive-meta{flex:1;min-width:0}
+.bus-records-page .archive-meta strong{display:block;color:#24324b;font-size:11px;font-weight:800}
+.bus-records-page .archive-meta span{display:block;margin-top:3px;color:#8793a6;font-size:9px}
+.bus-records-page .view-btn{min-height:29px;padding:0 10px;border:1px solid #e5e9f1;border-radius:7px;background:#fff;color:#485770;font-size:10px;font-weight:700}
+.bus-records-page .view-btn:hover{color:var(--bus-primary);border-color:#e9c5d0}
+.bus-records-page .all-archives{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:35px;margin-top:13px;border:1px solid #ead2d9;border-radius:8px;text-decoration:none;background:#fff7f9;color:#a32445;font-size:10px;font-weight:800}
+.bus-records-page .all-archives:hover{background:#fcebef;color:#8d1737}
+/* Modals remain outside the page container; scope them separately. */
+.bus-record-modal .modal-content{overflow:hidden;border:0;border-radius:13px;box-shadow:0 22px 70px rgba(15,23,42,.2)}
+.bus-record-modal .modal-header{padding:16px 19px;border-bottom:1px solid #edf0f5}
+.bus-record-modal .modal-title{display:flex;align-items:center;gap:8px;margin:0;color:#1c2940;font-size:15px;font-weight:800}
+.bus-record-modal .modal-title i{color:var(--bus-primary)}
+.bus-record-modal .modal-body{padding:18px}
+.bus-record-modal .archive-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.bus-record-modal .summary-box{padding:12px;border:1px solid #e9edf3;border-radius:9px;background:#f8fafc}
+.bus-record-modal .summary-box small{display:block;color:#8290a4;font-size:10px}
+.bus-record-modal .summary-box h4{margin:5px 0 0;color:#1c2940;font-size:19px;font-weight:800}
+.bus-record-modal .archive-search{min-height:37px;border:1px solid #dfe5ee;border-radius:8px;font-size:11px}
+.bus-record-modal .table-responsive{border:1px solid #e9edf3;border-radius:9px}
+.bus-record-modal .modal-table{margin:0;min-width:710px}
+.bus-record-modal .modal-table thead th{padding:11px;color:#617089;background:#fafbfe;font-size:10px;font-weight:800;white-space:nowrap}
+.bus-record-modal .modal-table tbody td{padding:11px;color:#35445f;font-size:10px}
+.bus-record-modal .modal-footer{padding:12px 18px;border-top:1px solid #edf0f5}
+.bus-record-modal .delete-folder-modal{color:#a42a46;border-color:#edc4cf}
+.bus-record-modal .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.bus-record-modal .detail-box{padding:12px;border:1px solid #e9edf3;border-radius:9px;background:#f8fafc}
+.bus-record-modal .detail-box small{display:block;margin-bottom:5px;color:#7e8ba0;font-size:10px}
+.bus-record-modal .detail-box strong{color:#1e2c45;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:1280px){.bus-records-page .bottom-grid{grid-template-columns:minmax(0,1fr) 270px}.bus-records-page .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.bus-records-page .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.bus-records-page .bottom-grid{grid-template-columns:1fr}.bus-records-page .folder-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.bus-records-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bus-records-page .page-heading{flex-direction:column;align-items:stretch}.bus-records-page .heading-meta{width:100%}.bus-records-page .heading-chip{flex:1;justify-content:center}.bus-records-page .panel-header{flex-wrap:wrap}.bus-records-page .records-controls{width:100%}.bus-records-page .search-wrap{flex:1;min-width:150px}.bus-records-page .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.bus-records-page{padding:13px 12px 28px}.bus-records-page .page-heading{padding:13px 15px}.bus-records-page h1{font-size:20px}.bus-records-page .heading-meta{flex-wrap:wrap}.bus-records-page .heading-chip{min-width:0}.bus-records-page .stat{padding:12px 10px}.bus-records-page .stat-value{font-size:18px}.bus-records-page .folder-grid{grid-template-columns:1fr}.bus-records-page .detail-grid{grid-template-columns:1fr}}

@@ -11,3 +11,15 @@
 The original XAMPP application and MySQL database were not changed. The Cloudflare D1 database does not synchronize with the laptop database.
 
 These checks cover the implemented workflows; they do not establish capacity beyond Cloudflare free-plan quotas. Confirm rates, receipts, opening balances and collection procedures before live use.
+
+
+## Original design restoration
+
+The original PHP application's login markup, sidebar, dashboard styles, management styles, staff styles, report styles and admin glass theme were restored for the Cloudflare interface. Bootstrap, Bootstrap Icons and Inter are served locally. The original fixed brand/footer and independently scrolling sidebar navigation are preserved.
+
+- Nine backend test groups passed, including accurate overview counts, filters and archive-folder access permissions.
+- 136 responsive checks passed across the login screen, 27 admin pages and all six staff workspaces.
+- All six staff collection forms, end-shift flows, archive folder navigation and the notification dropdown passed browser checks.
+- The first-password screen reuses the original login styling.
+- Targeted checks confirmed search/status filters retain overall staff summary totals.
+- Test accounts and collections were created only in the isolated local database. No production records, passwords, rates or settings were changed by the restoration.

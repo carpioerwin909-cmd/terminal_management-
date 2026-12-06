@@ -1,0 +1,132 @@
+
+:root { --nm-primary:#a9002b; --nm-primary-dark:#860023; --nm-text:#1d2c44; --nm-muted:#76839a; --nm-line:#e6eaf1; --nm-bg:#f5f7fb; --nm-shadow:0 4px 18px rgba(18,32,60,.045); }
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--nm-bg);color:var(--nm-text)}
+.content{flex:1;min-width:0}
+.market-setup{max-width:1900px;margin:0 auto;padding:19px clamp(14px,2vw,28px) 38px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--nm-text)}
+/* Clean standalone page heading (no duplicate shared admin header). */
+.market-setup .page-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 18px;margin-bottom:17px;background:#fff;border:1px solid var(--nm-line);border-radius:12px;box-shadow:0 3px 12px rgba(21,34,63,.035);overflow:hidden}
+.market-setup .page-heading:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--nm-primary)}
+.market-setup .page-heading-main{flex:1;min-width:0}
+.market-setup .eyebrow{margin:0 0 5px;display:flex;align-items:center;gap:7px;color:var(--nm-primary);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.market-setup .eyebrow i{font-size:12px}
+.market-setup .page-heading h1{margin:0;color:#17233b;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.market-setup .page-heading p{margin:5px 0 0;color:var(--nm-muted);font-size:11px;line-height:1.45}
+.market-setup .heading-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.market-setup .heading-date{display:inline-flex;align-items:center;gap:8px;min-height:39px;padding:9px 11px;background:#fafbfc;border:1px solid var(--nm-line);border-radius:8px;color:#43516b;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.market-setup .heading-date i{color:var(--nm-primary);font-size:13px}
+.market-setup .heading-separator{color:#c1cbd7;font-weight:400}
+.market-setup .btn-heading{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:0 13px;border-radius:8px;background:var(--nm-primary);color:#fff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap;transition:.16s}
+.market-setup .btn-heading:hover{background:var(--nm-primary-dark);color:#fff}
+.market-setup .section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px 1px}
+.market-setup .section-heading strong{color:#1b2940;font-size:12px;font-weight:800}
+.market-setup .section-heading small{color:#8a96a9;font-size:10px}
+/* Match the compact 5-card strip on Passenger / Parking Records pages. */
+.market-setup .summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 19px}
+.market-setup .summary-card{position:relative;display:flex;align-items:flex-start;gap:9px;min-width:0;min-height:93px;padding:13px 12px 11px;background:#fff;border:1px solid var(--nm-line);border-radius:11px;box-shadow:0 3px 12px rgba(21,34,63,.035);overflow:hidden;transition:box-shadow .16s,transform .16s}
+.market-setup .summary-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#e9edf2}
+.market-setup .summary-card:nth-child(1):before,.market-setup .summary-card:nth-child(4):before{background:var(--nm-primary)}
+.market-setup .summary-card:hover{transform:translateY(-2px);box-shadow:0 11px 25px rgba(21,34,63,.075)}
+.market-setup .summary-card>div:last-child{min-width:0;flex:1}
+.market-setup .summary-icon{flex:0 0 34px;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:16px}
+.market-setup .summary-icon.purple{background:#fce9ef;color:var(--nm-primary)}
+.market-setup .summary-icon.green{background:#e6f7ef;color:#18a268}
+.market-setup .summary-icon.orange{background:#fff2df;color:#d98614}
+.market-setup .summary-icon.blue{background:#eef0fe;color:#6760b8}
+.market-setup .summary-icon.cyan{background:#e7f5f8;color:#148ba3}
+.market-setup .summary-label{margin:1px 0 4px;color:#67758b;font-size:10px;font-weight:700;line-height:1.4}
+.market-setup .summary-value{margin:0;color:#19263e;font-size:20px;line-height:1.1;font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.market-setup .summary-note{margin-top:7px;color:#8793a5;font-size:9px;line-height:1.4}
+/* Data grid keeps the night-market list and side registration form. */
+.market-setup .content-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);align-items:stretch;gap:16px}
+.market-setup .content-grid>div{min-width:0}
+/* Stretch Registered Stalls down to the bottom of the Note card on the right. */
+.market-setup .content-grid>.panel:first-child{display:flex;flex-direction:column;min-height:0}
+.market-setup .content-grid>.panel:first-child>.panel-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.market-setup .content-grid>.panel:first-child .table-shell{flex:1;min-height:0;overflow-x:auto;overflow-y:auto}
+.market-setup .content-grid>.panel:first-child .table-footer{margin-top:auto;flex-shrink:0}
+
+.market-setup .panel{min-width:0;overflow:hidden;background:#fff;border:1px solid var(--nm-line);border-radius:13px;box-shadow:var(--nm-shadow)}
+.market-setup .panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:14px 18px;background:#fff;border-bottom:1px solid #edf0f5}
+.market-setup .panel-title{display:flex;align-items:center;gap:9px;margin:0;color:#1c2940;font-size:13px;font-weight:800}
+.market-setup .panel-title i{font-size:15px;color:var(--nm-primary)}
+.market-setup .panel-subtitle{margin:4px 0 0;color:#8592a6;font-size:10px}
+.market-setup .panel-body{padding:17px 18px}
+.market-setup .table-panel-header{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.market-setup .tools{display:grid;grid-template-columns:minmax(160px,1fr) 135px auto;gap:9px;width:100%}
+.market-setup .search-wrap{position:relative;min-width:0}
+.market-setup .search-wrap i{position:absolute;top:50%;right:12px;transform:translateY(-50%);pointer-events:none;color:#8996aa;font-size:13px}
+.market-setup .search-wrap input{padding-right:33px}
+.market-setup .form-control,.market-setup .form-select{min-height:36px;border:1px solid #dfe5ee;border-radius:8px;color:#293953;background:#fff;font-size:11px}
+.market-setup .form-control:focus,.market-setup .form-select:focus{border-color:var(--nm-primary);box-shadow:0 0 0 3px rgba(169,0,43,.08)}
+.market-setup .btn-export{height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe5ee;border-radius:8px;background:#fff;color:#44536b;font-size:10px;font-weight:800;white-space:nowrap}
+.market-setup .btn-export:hover{background:#fafbfe;border-color:#ccd3df}
+.market-setup .table-shell{overflow-x:auto;border:1px solid #e9edf3;border-radius:9px}
+.market-setup .stalls-table{min-width:760px;width:100%;margin:0;border-collapse:collapse}
+.market-setup .stalls-table thead th{padding:12px 10px;border:0;border-bottom:1px solid #e7ebf2;white-space:nowrap;background:#fafbfe;color:#617089;font-size:10px;font-weight:800;letter-spacing:.02em}
+.market-setup .stalls-table tbody td{padding:11px 10px;vertical-align:middle;border-color:#edf0f5;color:#3c4b64;font-size:10px}
+.market-setup .stalls-table tbody tr:last-child td{border-bottom:0}
+.market-setup .stalls-table tbody tr:hover td{background:#fdf9fa}
+.market-setup .stall-number{display:inline-flex;align-items:center;padding:5px 8px;border:1px solid #f0d7e0;background:#fff3f6;color:#912342;border-radius:6px;font-size:10px;font-weight:800;white-space:nowrap}
+.market-setup .owner-name{color:#22314a;font-weight:700}
+.market-setup .amount-cell{color:#27354c;font-weight:800;white-space:nowrap}
+.market-setup .status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:800;white-space:nowrap}
+.market-setup .status-badge:before{content:"";display:block;width:6px;height:6px;border-radius:50%}
+.market-setup .status-active{background:#e8f7ee;color:#139154}
+.market-setup .status-active:before{background:#16b364}
+.market-setup .status-inactive{background:#ffe9ee;color:#cf4662}
+.market-setup .status-inactive:before{background:#ec5973}
+.market-setup .action-group{display:flex;align-items:center;gap:6px}
+.market-setup .action-btn{width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid #dfe5ee;border-radius:7px;color:#526078;background:#fff;text-decoration:none;font-size:13px;transition:.15s}
+.market-setup .action-btn:hover{border-color:#e9bccb;background:#fff4f7;color:var(--nm-primary)}
+.market-setup .action-btn.delete{border-color:#f3d8e0;background:#fff7f9;color:#c63458}
+.market-setup .action-btn.delete:hover{background:#ffeff3;color:#ac2344}
+.market-setup .table-footer{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:13px 0 0;color:#76849a;font-size:10px}
+.market-setup .pagination-custom{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.market-setup .page-button{min-width:29px;height:29px;padding:0 8px;border:1px solid #e0e6ef;border-radius:7px;background:#fff;color:#42506b;font-size:10px;font-weight:700}
+.market-setup .page-button.active{border-color:var(--nm-primary);background:var(--nm-primary);color:#fff}
+.market-setup .page-button:disabled{opacity:.45}
+/* Registration side panel */
+.market-setup .form-panel{scroll-margin-top:16px}
+.market-setup .form-panel .panel-body{padding:18px}
+.market-setup .form-title{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:13px;font-weight:800;color:#19283f}
+.market-setup .form-title i{color:var(--nm-primary);font-size:15px}
+.market-setup .form-description{margin:0 0 17px;color:#8591a4;font-size:10px;line-height:1.6}
+.market-setup .form-label{margin-bottom:6px;font-size:10px;font-weight:800;color:#3e4c64}
+.market-setup .form-panel .mb-3{margin-bottom:13px!important}
+.market-setup .form-panel .form-control,.market-setup .form-panel .form-select{min-height:39px;font-size:11px}
+.market-setup .btn-add{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:39px;margin-top:8px;border:0;border-radius:8px;background:var(--nm-primary);color:#fff;font-size:11px;font-weight:800;transition:.15s}
+.market-setup .btn-add:hover{background:var(--nm-primary-dark)}
+.market-setup .btn-reset{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:36px;margin-top:10px;border:1px solid #dfe5ee;border-radius:8px;color:#60708a;background:#fff;font-size:10px;font-weight:800}
+.market-setup .btn-reset:hover{background:#f8f9fc}
+.market-setup .note-card{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:13px 14px;border:1px solid #e5e9f1;border-radius:10px;background:#fff;color:#60708a}
+.market-setup .note-card>i{font-size:16px;color:var(--nm-primary)}
+.market-setup .note-card strong{display:block;margin-bottom:4px;font-size:11px;color:#293952}
+.market-setup .note-card p{margin:0;font-size:10px;line-height:1.6}
+.market-setup .alert{border:0;border-radius:9px;font-size:12px;padding:12px 14px}
+
+.market-setup .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.market-setup .content-grid{grid-template-columns:minmax(0,1fr) minmax(290px,340px);align-items:start}
+.market-setup .content-grid>.panel:first-child{min-height:100%}
+.market-setup .stalls-table{min-width:700px}
+.market-setup .stalls-table tbody td{line-height:1.6}
+.market-setup .market-name{display:block;max-width:230px;overflow-wrap:anywhere;color:#22314a;font-weight:700;font-size:11px}
+.market-setup .market-description{max-width:230px;margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#8592a6;font-size:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.market-setup .market-location{max-width:180px;overflow-wrap:anywhere}
+.market-setup .action-group{flex-wrap:nowrap}
+.market-setup .action-group form{margin:0}
+.market-setup .action-btn{flex-shrink:0}
+.market-setup .market-filters{margin:0}
+.market-setup .table-footer{padding-top:15px}
+.market-setup .pagination-custom{margin:0;padding:0;list-style:none}
+.market-setup .page-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.market-setup .page-button[aria-disabled="true"]{pointer-events:none;opacity:.45}
+.market-setup .field-required{color:var(--nm-primary)}
+.market-setup .form-panel textarea.form-control{min-height:94px;resize:vertical;line-height:1.6}
+.market-setup .field-help{margin:-6px 0 13px;color:#8591a4;font-size:10px;line-height:1.6}
+.market-setup .btn-add,.market-setup .btn-reset{cursor:pointer;text-decoration:none}
+.market-setup .action-btn:focus-visible,.market-setup .btn-heading:focus-visible,.market-setup .page-button:focus-visible,.market-setup .btn-add:focus-visible,.market-setup .btn-reset:focus-visible{outline:3px solid #c9a84c;outline-offset:3px}
+@media(max-width:1470px){.market-setup .content-grid{grid-template-columns:minmax(0,1fr) 305px}.market-setup .tools{grid-template-columns:minmax(140px,1fr) 130px auto}}
+@media(max-width:1270px){.market-setup .content-grid{grid-template-columns:1fr}.market-setup .content-grid>.panel:first-child{min-height:0}.market-setup .content-grid>.panel:first-child .table-shell{flex:0 1 auto}}
+@media(max-width:850px){.market-setup .page-heading{flex-direction:column;align-items:stretch}.market-setup .heading-meta{justify-content:flex-end}}
+@media(max-width:650px){.market-setup{padding:13px 12px 28px}.market-setup .page-heading{padding:13px 15px}.market-setup .page-heading h1{font-size:20px}.market-setup .summary-grid{gap:8px;grid-template-columns:1fr}.market-setup .summary-card{min-height:80px;padding:12px 10px}.market-setup .panel-header{padding:14px}.market-setup .panel-body{padding:13px}.market-setup .tools{grid-template-columns:1fr auto}.market-setup .tools .search-wrap{grid-column:1/-1}.market-setup .table-footer{flex-direction:column;align-items:flex-start}}

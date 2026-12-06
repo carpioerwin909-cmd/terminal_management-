@@ -1,0 +1,27 @@
+/* Touch-friendly forms and bounded dialogs. Desktop styling stays unchanged. */
+@media screen and (max-width:850px){
+ body input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+ body select,body textarea{
+  font-size:16px!important;
+  min-height:44px;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+ }
+ body :is(.btn,.btn-collection,.action-primary,.save-btn,.save-collection,.save-record,.payment-save,.payment-cancel,.end-shift){
+  min-height:44px;
+ }
+ body .modal-dialog{margin:12px auto;width:calc(100% - 24px)}
+ body .modal-content{
+  display:flex;flex-direction:column;
+  max-height:calc(100vh - 24px);
+  max-height:calc(100dvh - 24px);
+  overflow:hidden;
+ }
+ body .modal-content>form{
+  display:flex;flex-direction:column;min-height:0;max-height:inherit;overflow:hidden;
+ }
+ body .modal-header,body .modal-footer{flex-shrink:0}
+ body .modal-body{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ body .modal-title{overflow-wrap:anywhere}
+}

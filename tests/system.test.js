@@ -110,6 +110,18 @@ test('Archive preserves reports, void requires reason and preserves audit record
  assert.equal((await call('reports','GET',undefined,a)).data.summary.parking.total,3000);
  assert.equal((await call('records/parking?archived=1&voided=1','GET',undefined,a)).data.count,2);
 });
+
+test('Original overview cards, search filters and archive folder permissions',async()=>{
+ const a=users.Admin;
+ const markets=await call('manage/markets?search=MKT-1','GET',undefined,a);assert.equal(markets.status,200);assert.equal(markets.data.count,1);assert.ok(markets.data.overview.total>=1);
+ const staff=await call('manage/staff?assigned_module=Parking%20A&status=Active','GET',undefined,a);assert.equal(staff.status,200);assert.ok(staff.data.records.every(r=>r.assigned_module==='Parking A'&&r.status==='Active'));assert.ok(staff.data.overview.total>=staff.data.count);
+ const archives=await call('archives/parking','GET',undefined,a);assert.equal(archives.status,200,JSON.stringify(archives.data));assert.equal(archives.data.count,1);assert.equal(archives.data.records[0].total,3000);
+ const area=await call('archives/parking?area_id=2','GET',undefined,a);assert.equal(area.data.records[0].count,1);
+ assert.equal((await call('archives/parking','GET',undefined,users['Parking B'])).status,403);
+ assert.equal((await call('archives/unknown','GET',undefined,a)).status,404);
+ const paid=await call('records/market?payment_status=Paid','GET',undefined,a);assert.equal(paid.data.count,1);
+});
+
 test('Settings, logo, logout and inactivity',async()=>{
  const a=users.Admin;
  for(const data of[{section:'appearance',admin_appearance:'glass'},{section:'security',session_timeout:15},{section:'notifications',notify_staff_login:true,notify_staff_shift_end:true},{section:'terminal',terminal_name:'Terminal Management',terminal_address:'City',terminal_email:'admin@example.test'}])assert.equal((await call('settings','POST',data,a)).status,200);

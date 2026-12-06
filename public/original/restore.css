@@ -1,0 +1,196 @@
+/* Compatibility between the original PHP presentation and the Worker-backed controls. */
+body.role-admin,body.role-staff{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.original-layout{display:flex;min-height:100vh;align-items:stretch}
+.original-layout>.content{margin-left:0;min-width:0;flex:1}
+.staff-layout{display:block}
+.staff-layout>.content{width:100%}
+.role-admin .topbar{height:auto;min-height:0;z-index:20}
+.role-admin .topbar h5{line-height:1.2;margin:0}
+.admin-sidebar{z-index:30}
+.admin-sidebar button.sidebar-link{justify-content:flex-start;text-align:left}
+.admin-sidebar .sidebar-link .bi{font-family:bootstrap-icons!important}
+.admin-sidebar .sidebar-nav{overscroll-behavior:contain}
+.admin-sidebar .sidebar-brand-photo .photo-placeholder{line-height:1}
+.admin-sidebar .sidebar-link .link-text{color:inherit}
+.admin-sidebar .sidebar-brand-text{overflow-wrap:anywhere}
+.role-admin .dashboard .stat{display:block;min-height:0}
+.role-admin .dashboard .icon{display:flex}
+.role-admin .dashboard .cards .stat .foot{margin-bottom:0}
+.role-admin .dashboard .panel{margin-top:0}
+.role-admin .dashboard .module-grid small{font-weight:400}
+.role-admin .dashboard>.footer{display:none}
+.role-admin .dashboard .summary-row{display:flex;flex-direction:row}
+.role-admin .dashboard .panel .chart,.role-admin .dashboard .donut{width:100%}
+.role-admin :is(.manage-staff-page,.manage-stalls-page,.market-setup,.passenger-records-page,.night-records-page,.bus-records-page,.bv-page,.settings-page){width:100%}
+.role-admin .page-heading,.role-admin .bv-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.role-admin :is(.manage-staff-page,.manage-stalls-page,.market-setup) .panel{margin-top:0}
+.role-admin .summary-card .summary-value{overflow-wrap:anywhere}
+.role-admin .summary-grid .summary-icon{flex-shrink:0}
+.role-admin .market-setup .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.role-admin .market-setup .content-grid,.role-admin .manage-stalls-page .content-grid{align-items:start}
+.role-admin .form-panel .fields{display:block}
+.role-admin .form-panel label.field{display:flex;gap:5px;margin-bottom:13px!important;color:#3e4c64;font-size:10px;font-weight:800;width:100%}
+.role-admin .form-panel .form-control,.role-admin .form-panel .form-select{font-weight:400}
+.role-admin .form-panel .form-error{margin-bottom:12px}
+.role-admin .tools,.role-admin .filters{margin-bottom:16px;align-items:end}
+.role-admin .tools .search-wrap,.role-admin .filters .search-wrap{position:relative;min-width:0}
+.role-admin .tools .search-wrap .bi,.role-admin .filters .search-wrap .bi{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:#8994a7}
+.role-admin .tools .search-wrap input,.role-admin .filters .search-wrap input{padding-right:32px;width:100%}
+.role-admin .manage-staff-page .filters{display:flex;padding:0;background:transparent;border:0;flex-wrap:wrap;gap:9px}
+.role-admin .manage-staff-page .filters .search-wrap{flex:1;min-width:180px}
+.role-admin .manage-staff-page .filters>.form-select{width:auto;min-width:140px}
+.role-admin .staff-panel>.panel-body{padding:18px}
+.role-admin .table-shell{overflow:auto;max-width:100%}
+.role-admin table{margin-bottom:0}
+.role-admin :is(.stalls-table,.staff-table,.records-table) th{font-size:10px;white-space:nowrap}
+.role-admin :is(.stalls-table,.staff-table,.records-table) td{font-size:11px}
+.role-admin .actions{display:flex;align-items:center;gap:6px}
+.role-admin .actions .action-btn{width:30px;height:30px;min-height:30px;padding:0;display:grid;place-items:center;border:1px solid #dfe5ee;border-radius:7px;color:#526078;background:white;font-size:13px}
+.role-admin .actions .action-btn.delete,.role-admin .actions .action-btn.danger{border-color:#f3d8e0;background:#fff7f9;color:#c63458}
+.role-admin .pagination{font-size:10px;padding-top:15px;display:flex;align-items:center;justify-content:space-between;color:#76849a}
+.role-admin .pagination button{font-size:10px;min-height:30px;padding:5px 10px}
+.role-admin .badge{font-size:10px;border-radius:7px;padding:5px 9px}
+.role-admin .badge.inactive{background:#ffe9ee;color:#cf4662}
+.role-admin .badge.paid{background:#e6f7ee;color:#209660}
+.role-admin .badge.unpaid{background:#fff4dd;color:#b17d18}
+.role-admin .badge.absent{background:#ffe9ee;color:#cf4662}
+.role-admin .restored-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:19px}
+.role-admin .restored-summary .summary-card{min-height:93px;min-width:0;padding:13px 12px 11px;display:flex;align-items:flex-start;gap:9px;border-radius:11px;border:1px solid #e6eaf1;background:#fff}
+.role-admin .restored-summary .summary-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;font-size:16px}
+.role-admin .restored-summary .summary-icon.blue{color:#a9002b;background:#fce9ef}.role-admin .restored-summary .summary-icon.green{color:#18a268;background:#e6f7ef}.role-admin .restored-summary .summary-icon.orange{color:#d98614;background:#fff2df}.role-admin .restored-summary .summary-icon.purple{color:#7356c8;background:#f0eaff}.role-admin .restored-summary .summary-icon.cyan{color:#148ba3;background:#e7f5f8}
+.role-admin .restored-summary .summary-label{font-size:10px;color:#67758b;margin:1px 0 4px;font-weight:700}
+.role-admin .restored-summary .summary-value{font-size:20px;line-height:1.1;font-weight:800;letter-spacing:-.035em;color:#19263e}
+.role-admin .restored-summary .summary-note{font-size:9px;color:#8793a5;margin-top:7px}
+.role-admin .restored-records-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.9fr);gap:17px;margin-bottom:18px;align-items:start}
+.role-admin .restored-records-grid>.panel{margin-top:0}
+.role-admin .restored-filters{display:flex;flex-wrap:wrap;align-items:end;gap:9px;margin-bottom:16px}
+.role-admin .restored-filters label{font-size:10px;font-weight:700;display:flex;flex-direction:column;gap:5px;min-width:115px}
+.role-admin .restored-filters .grow{flex:1}
+.role-admin .restored-filters .form-control,.role-admin .restored-filters .form-select{font-size:11px;min-height:36px;width:100%;padding:8px 10px}
+.role-admin .restored-filters label:has([name=date]){max-width:155px}
+.role-admin #records-summary>.summary-row{display:block}
+.role-admin #records-summary .detail-row{padding:14px 0;font-size:11px}
+.role-admin .folder-panel .folder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.role-admin .folder-card.folder-open{display:block;width:100%;text-align:left;min-height:130px;white-space:normal}
+.role-admin .folder-card .folder-stats{display:block}
+.role-admin .folder-card .detail-row{padding:8px 0;font-size:10px}
+.role-admin .folder-card .folder-date{font-weight:800}
+.role-admin .folder-card .folder-icon{background:#fff4e2;color:#d6962b}
+.role-admin .folder-grid>.empty-state{grid-column:1/-1}
+.role-admin .original-reports .toolbar label{display:flex;flex-direction:column;gap:5px}
+.role-admin .original-reports .toolbar .form-control{min-height:37px}
+.role-admin .original-reports .report-nav a.active{background:#a9002b;color:white}
+.role-admin .report-logo{width:65px;height:65px;object-fit:contain;margin-bottom:9px}
+.role-admin .report-total{padding:15px;text-align:right;font-size:13px;border-top:2px solid #444;margin-top:15px}
+.role-admin .report-signatures{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:45px;font-size:12px}
+.role-admin .report-signatures strong,.role-admin .report-signatures span{display:block;margin-top:14px}
+.role-admin .report-signatures span{font-size:10px;color:#6e778a;margin-top:6px}
+.role-admin .settings-card>.panel-body{padding:0}
+.role-admin .settings-card .field{gap:8px}
+.role-admin .settings-menu{align-self:start}
+.role-admin .settings-shell{align-items:start}
+.role-admin .settings-shell>.settings-card{margin:0}
+.role-admin .settings-card .field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.role-admin .settings-card .field.wide{grid-column:1/-1}
+.role-admin .settings-card button.save-btn{background:#4f46e5;border-color:#4f46e5}
+body.admin-glass .settings-card button.save-btn{background:#a9002b;border-color:#a9002b}
+.role-staff .content{margin:0}
+.role-staff .staff-dashboard>.footer,.role-staff .market-dashboard>.footer{margin-top:18px;padding-top:14px;border-top:1px solid #e7ebf2;font-size:10px;color:#7d879a}
+.role-staff .card-title{margin:0}
+.role-staff .card-body .module-box{padding:0}
+.role-staff .module-box{min-height:250px}
+.role-staff .module-icon{padding:0;width:78px;height:78px;display:grid;place-items:center}
+.role-staff .card-panel{margin-top:0}
+.role-staff .stat-card .stat-icon{margin:0}
+.role-staff .stats-grid .stat-card .stat-value{font-variant-numeric:tabular-nums}
+.role-staff .stats-grid .stat-card .stat-note,.role-staff .stats-grid .stat-card .stat-desc{font-weight:400}
+.role-staff .stats-grid .stat-card .status-badge{margin-top:8px}
+.role-staff .transaction-tools form{margin:0}
+.role-staff .transaction-tools .search-box{min-width:0}
+.role-staff .transaction-tools{flex-wrap:wrap}
+.role-staff .transaction-tools .market-selector-label{font-size:11px;display:flex;flex-direction:column;gap:5px}
+.role-staff .overview-list .overview-icon{color:#a9002b;background:#ffe7ee}
+.role-staff .detail-row{padding:0;border:0}
+.role-staff .end-shift{margin-top:0}
+.role-staff .pagination{font-size:10px;padding-top:13px}
+.role-staff .pagination button{font-size:10px;min-height:29px;padding:5px 10px}
+.role-staff .payment-progress{height:10px;border-radius:6px;overflow:hidden;background:#f0edf1;margin-bottom:22px}
+.role-staff .payment-progress>div{height:100%;background:#a9002b}
+.role-staff .stall-panel .stall-heading{flex-wrap:wrap}
+.role-staff .stall-panel .transaction-tools{margin-left:auto}
+.role-staff .stall-panel .panel-content{padding:0 20px 18px}
+.role-staff .market-dashboard .shift-content .detail-row{padding:12px 0;border-bottom:1px solid #edf0f5;font-size:11px}
+.role-staff .market-dashboard .end-shift{margin-top:20px}
+.role-staff .market-dashboard .stat-icon.pink{background:#ffe7ee;color:#a9002b}
+.role-staff .market-dashboard .stat-icon.amber{background:#fff0d9;color:#d08b1f}
+.role-staff .market-dashboard .stat-icon.blue{background:#e7f0ff;color:#3277ee}
+.role-staff .market-dashboard .stat-icon.green{background:#e5f8ee;color:#15a65a}
+.role-staff .market-dashboard .table-wrap{overflow:auto}
+.role-staff .market-dashboard .badge{font-size:10px}
+.role-staff .market-dashboard .pay-btn{min-height:31px}
+dialog{font-family:Inter,"Segoe UI",Arial,sans-serif;max-height:calc(100dvh - 24px)}
+dialog .dialog-head{padding:17px 20px;background:#a9002b;color:white}
+dialog .dialog-head h2{font-size:15px;font-weight:800}
+dialog .dialog-body{padding:20px}
+dialog .field{font-size:11px;font-weight:700;color:#37435d}
+dialog .field input,dialog .field select,dialog .field textarea{min-height:40px;font-size:11px;border:1px solid #dce3ed;border-radius:8px}
+dialog .form-actions button{min-height:40px;font-size:11px}
+dialog .money-preview{font-size:11px}
+.original-login .login-card{padding:0;color:white}
+.original-login .login-card .login-subtitle{color:rgba(255,255,255,.78)}
+.original-login .login-card .form-error{color:#ffbdc9}
+.original-login .login-card .form-control{font-size:16px}
+.original-login .login-card input.form-check-input{width:16px;height:16px;min-height:0;padding:0;border-radius:4px}
+.original-login .login-card .btn-login{display:block;width:100%;padding:0;min-height:48px}
+.original-login .official-header img,.original-login .official-footer img{object-fit:contain}
+.original-login #dialog{color:#14213d}
+@media(max-width:1320px){
+ .role-admin .restored-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .role-admin .restored-records-grid{grid-template-columns:1fr}
+ .role-admin .folder-panel .folder-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1050px){.role-admin .settings-shell{grid-template-columns:1fr}.role-admin .settings-menu{display:flex;position:static;overflow:auto;gap:5px}.role-admin .settings-menu a{white-space:nowrap}}
+@media(max-width:768px){
+ .admin-sidebar button.sidebar-link{justify-content:center}
+ .role-admin .restored-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .role-admin .folder-panel .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .role-admin .page-heading{flex-direction:column;align-items:stretch}
+ .role-admin .restored-filters label{min-width:110px;flex:1}
+ .role-admin .settings-card .field-grid{grid-template-columns:1fr}
+ .role-admin .settings-card .field.wide{grid-column:auto}
+ .role-admin .report-signatures{gap:15px}
+}
+@media(max-width:650px){
+ .role-admin .market-setup .summary-grid{grid-template-columns:1fr}
+ .role-admin .restored-filters{flex-direction:column;align-items:stretch}
+ .role-admin .restored-filters label:has([name=date]){max-width:none}
+ .role-admin .folder-panel .folder-grid{grid-template-columns:1fr}
+ .role-admin .manage-staff-page .filters{flex-direction:column;align-items:stretch}
+ .role-admin .manage-staff-page .filters>.form-select{width:100%}
+ .role-admin .report-total{font-size:11px}
+ .role-staff .transaction-tools{width:100%}
+ .role-staff .transaction-tools .search-box{width:100%}
+ .role-staff .stall-panel .transaction-tools{margin:0}
+ .role-staff .market-dashboard .panel-content{padding:15px}
+}
+@media print{
+ .admin-sidebar,.topbar,.sidebar-footer,.role-admin .hero,.role-admin .toolbar,.role-admin .report-nav,.role-admin .sheet-toolbar,.role-admin .footer{display:none!important}
+ .original-layout{display:block}.original-layout>.content{margin:0!important}
+ .original-reports .report-sheet{box-shadow:none;border:0;padding:0;background:white!important;backdrop-filter:none!important}
+ .report-heading,.report-heading *,.report-sheet table,.report-sheet td,.report-sheet th{color:black!important}
+ .report-signatures{break-inside:avoid}.table-wrap{overflow:visible}
+}
+
+.role-admin .settings-card,.role-admin .settings-card>.panel-body{min-width:0;max-width:100%}
+.role-admin .settings-card{overflow:hidden}
+.original-login .login-card input.form-check-input{background-color:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.5)}
+.original-login .login-card input.form-check-input:checked{background-color:#2563eb;border-color:#2563eb}
+
+.staff-login-bell{padding:0;min-height:40px;min-width:40px}
+.notification-dropdown.staff-notification-dropdown{position:absolute;right:0;top:48px}
+.staff-notification-close{padding:0;min-height:27px}
+@media(max-width:600px){.notification-dropdown.staff-notification-dropdown{position:fixed;top:72px;right:12px}}
+
+.original-login #password-form .fields{display:block}
+.original-login #password-form .field{color:white;font-size:13px;margin-bottom:17px}
+.original-login #password-form .form-control{color:white;background:rgba(255,255,255,.12)}
