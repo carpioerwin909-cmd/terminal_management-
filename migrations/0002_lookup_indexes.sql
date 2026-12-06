@@ -1,0 +1,15 @@
+CREATE INDEX terminal_day ON passenger_collections(substr(date_created,1,10),admin_cleared,voided_at);
+CREATE INDEX parking_day ON parking_collections(substr(date_created,1,10),area_id,admin_cleared,voided_at);
+CREATE INDEX busvan_day ON bus_van_fee_collections(substr(date_created,1,10),admin_cleared,voided_at);
+CREATE INDEX monitoring_day ON bus_monitoring(substr(arrival_time,1,10),admin_cleared,voided_at);
+CREATE INDEX market_day ON night_market_payments(substr(rental_date,1,10),market_id,admin_cleared,voided_at);
+CREATE INDEX terminal_shift ON passenger_collections(staff_id,shift_id);
+CREATE INDEX parking_shift ON parking_collections(staff_id,shift_id);
+CREATE INDEX busvan_shift ON bus_van_fee_collections(staff_id,shift_id);
+CREATE INDEX monitoring_shift ON bus_monitoring(staff_id,shift_id);
+CREATE INDEX market_shift ON night_market_payments(staff_id,shift_id);
+CREATE INDEX shifts_staff_status ON shifts(staff_id,module,status);
+CREATE INDEX bus_shifts_staff_status ON bus_van_fee_shifts(staff_id,status);
+CREATE INDEX sessions_expires ON sessions(expires_at);
+CREATE INDEX login_attempts_expires ON login_attempts(reset_at);
+CREATE UNIQUE INDEX passenger_category ON passenger_fees(passenger_type);

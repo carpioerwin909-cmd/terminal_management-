@@ -1,0 +1,63 @@
+{
+  "announcements": [],
+  "application_migrations": [],
+  "bus_monitoring": [],
+  "bus_van_fee_collections": [
+    "fee",
+    "payment",
+    "change_amount"
+  ],
+  "bus_van_fee_shifts": [],
+  "market_projects": [],
+  "night_market_payments": [
+    "amount_due",
+    "amount_paid"
+  ],
+  "night_market_stalls": [
+    "amount_due"
+  ],
+  "parking_a_collections": [
+    "fee",
+    "total",
+    "payment",
+    "change_amount"
+  ],
+  "parking_a_fees": [
+    "fee"
+  ],
+  "parking_areas": [
+    "default_fee"
+  ],
+  "parking_b_collections": [
+    "fee",
+    "total",
+    "payment",
+    "change_amount"
+  ],
+  "parking_collections": [
+    "fee",
+    "total",
+    "payment",
+    "change_amount"
+  ],
+  "parking_rates": [
+    "fee"
+  ],
+  "passenger_collections": [
+    "fee",
+    "total",
+    "payment",
+    "change_amount"
+  ],
+  "passenger_fees": [
+    "fee"
+  ],
+  "shifts": [
+    "total_collection"
+  ],
+  "staff_login_notification_reads": [],
+  "staff_login_notifications": [],
+  "system_settings": [],
+  "system_settings_audit": [],
+  "users": []
+}
