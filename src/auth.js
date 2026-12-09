@@ -26,7 +26,7 @@ export async function authenticate(request,env){
  const id=await sha(match[1]);const s=await one(env.DB,'SELECT s.*,u.fullname,u.username,u.role,u.assigned_module,u.status,u.password,u.must_change_password,u.auth_version AS current_auth_version FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id=?',[id]);
  if(!s)fail(401,'Please sign in.');const prefs=await settings(env.DB),epoch=Math.floor(Date.now()/1000);let minutes=Number(prefs.session_timeout||30);if(![15,30,60,120].includes(minutes))minutes=30;
  if(s.status!=='Active'||s.auth_version!==s.current_auth_version||s.expires_at<=epoch||epoch-s.last_activity>=minutes*60){await run(env.DB,'DELETE FROM sessions WHERE id=?',[id]);fail(401,'Your session expired. Sign in again.');}
- const url=new URL(request.url);if(!url.pathname.startsWith('/api/notifications'))await run(env.DB,'UPDATE sessions SET last_activity=? WHERE id=?',[epoch,id]);
+ const url=new URL(request.url);if(!url.pathname.startsWith('/api/notifications')&&!(request.method==='GET'&&url.pathname.startsWith('/api/parking')))await run(env.DB,'UPDATE sessions SET last_activity=? WHERE id=?',[epoch,id]);
  return{user:{...publicUser({...s,id:s.user_id}),password:s.password},session:s,prefs};
 }
 export function csrf(request,session){const origin=request.headers.get('Origin');if(origin&&origin!==new URL(request.url).origin)fail(403,'Invalid request origin.');if(!same(request.headers.get('X-CSRF-Token'),session.csrf))fail(403,'Your form expired. Reload the page.');}

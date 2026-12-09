@@ -72,9 +72,10 @@ export async function deleteResource(env,user,resource,id){
  const checks=[];
  if(resource==='staff'){
   if(record.role!=='Staff')fail(403,'Admin accounts cannot be deleted here.');
+  checks.push(one(env.DB,'SELECT id FROM parking_stays WHERE entry_staff_id=? OR checkout_staff_id=? LIMIT 1',[id,id]));
   for(const table of['shifts','bus_van_fee_shifts',...Object.values(specs).map(s=>s.table)])checks.push(one(env.DB,'SELECT id FROM '+table+' WHERE staff_id=? LIMIT 1',[id]));
  }else if(resource==='markets'){checks.push(one(env.DB,'SELECT id FROM night_market_stalls WHERE market_id=? LIMIT 1',[id]),one(env.DB,'SELECT id FROM night_market_payments WHERE market_id=? LIMIT 1',[id]));}
- else if(resource==='areas'){if([1,2].includes(id))fail(409,'Parking A and B must remain available for assigned staff. Set the area inactive instead.');checks.push(one(env.DB,'SELECT id FROM parking_collections WHERE area_id=? LIMIT 1',[id]),one(env.DB,'SELECT id FROM parking_rates WHERE area_id=? LIMIT 1',[id]));}
+ else if(resource==='areas'){checks.push(one(env.DB,'SELECT id FROM parking_stays WHERE area_id=? LIMIT 1',[id]));if([1,2].includes(id))fail(409,'Parking A and B must remain available for assigned staff. Set the area inactive instead.');checks.push(one(env.DB,'SELECT id FROM parking_collections WHERE area_id=? LIMIT 1',[id]),one(env.DB,'SELECT id FROM parking_rates WHERE area_id=? LIMIT 1',[id]));}
  else if(resource==='stalls')checks.push(one(env.DB,'SELECT id FROM night_market_payments WHERE stall_id=? LIMIT 1',[id]));
  else if(resource==='fees')checks.push(one(env.DB,'SELECT id FROM passenger_collections WHERE passenger_type=? LIMIT 1',[record.passenger_type]));
  if((await Promise.all(checks)).some(Boolean))fail(409,'This record has history. Set it inactive instead of deleting it.');
@@ -115,21 +116,4 @@ export async function saveSettings(env,ctx,b){
   return;
  }
  fail(400,'Unknown settings section.');
-}
-export async function uploadLogo(env,user,b){
- admin(user);if(!['image/png','image/jpeg','image/webp'].includes(b.mime)||typeof b.data!=='string'||b.data.length>700000)fail(400,'Choose a PNG, JPG or WebP image under 512 KB.');
- let bytes;try{bytes=Uint8Array.from(atob(b.data),c=>c.charCodeAt(0));}catch{fail(400,'Invalid image.');}
- if(bytes.length>524288||bytes.length<12)fail(400,'Choose an image under 512 KB.');
- const valid=b.mime==='image/png'&&bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71||b.mime==='image/jpeg'&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255||b.mime==='image/webp'&&String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WEBP';
- if(!valid)fail(400,'The image content does not match its type.');
- const commands=[stmt(env.DB,"DELETE FROM file_chunks WHERE file_id='terminal-logo'"),stmt(env.DB,"INSERT INTO files(id,mime,size,created_at) VALUES('terminal-logo',?,?,?) ON CONFLICT(id) DO UPDATE SET mime=excluded.mime,size=excluded.size,created_at=excluded.created_at",[b.mime,bytes.length,now()])];
- for(let i=0;i<bytes.length;i+=16000)commands.push(stmt(env.DB,'INSERT INTO file_chunks(file_id,part,data) VALUES(?,?,?)',['terminal-logo',i/16000,bytes.slice(i,i+16000).buffer]));
- commands.push(stmt(env.DB,"INSERT INTO system_settings(setting_key,setting_value,updated_at) VALUES('terminal_logo','/api/branding/logo',?) ON CONFLICT(setting_key) DO UPDATE SET setting_value=excluded.setting_value,updated_at=excluded.updated_at",[now()]),auditStmt(env.DB,user,'Logo updated','Terminal logo uploaded'));
- await env.DB.batch(commands);return{ok:true};
-}
-export async function logo(env){
- const file=await one(env.DB,"SELECT * FROM files WHERE id='terminal-logo'");if(!file)return new Response(null,{status:404});
- const chunks=await rows(env.DB,"SELECT data FROM file_chunks WHERE file_id='terminal-logo' ORDER BY part");const bytes=new Uint8Array(file.size);let at=0;
- for(const c of chunks){const part=new Uint8Array(c.data);bytes.set(part,at);at+=part.length;}
- return new Response(bytes,{headers:{'Content-Type':file.mime,'Cache-Control':'private, max-age=60','X-Content-Type-Options':'nosniff'}});
 }

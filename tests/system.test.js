@@ -9,6 +9,7 @@ import{today,now}from'../src/db.js';
 const sql=new DatabaseSync(':memory:');
 sql.exec(readFileSync(new URL('../migrations/0001_initial.sql',import.meta.url),'utf8'));
 sql.exec(readFileSync(new URL('../migrations/0002_lookup_indexes.sql',import.meta.url),'utf8'));
+sql.exec(readFileSync(new URL('../migrations/0003_parking_stays.sql',import.meta.url),'utf8'));
 class DB{
  prepare(query){let args=[];const execute=()=>{try{const p=sql.prepare(query);const results=p.all(...args.map(a=>a instanceof ArrayBuffer?new Uint8Array(a):a));return{results,success:true,meta:{changes:Number(sql.prepare('SELECT changes() n').get().n),last_row_id:Number(sql.prepare('SELECT last_insert_rowid() n').get().n)}};}catch(e){throw new Error(e.message+' [SQL: '+query+']');}};
  return{bind(...a){args=a;return this;},async first(){return execute().results[0]||null;},async all(){return execute();},async run(){return execute();},_execute:execute};}
@@ -51,9 +52,19 @@ test('Every staff module can collect, with server money and payment checks',asyn
   const session=users[module],a=await call('shift','POST',{},session);assert.equal(a.status,200,JSON.stringify(a.data));
   session.shift=a.data.shift;
   const payload={...data,shift_id:a.data.shift.id},key=crypto.randomUUID(),extra={'Idempotency-Key':key};
-  const saved=await call('records/'+kind,'POST',payload,session,extra);assert.equal(saved.status,200,module+': '+JSON.stringify(saved.data));
-  const dup=await call('records/'+kind,'POST',payload,session,extra);assert.equal(dup.status,200);assert.equal(dup.data.duplicate,true);assert.equal(dup.data.record.id,saved.data.record.id);
-  assert.equal((await call('records/'+kind,'POST',{...payload,payment:'0.00',passenger_count:21},session,extra)).status,409);
+  let saved,dup;
+  if(kind==='parking'){
+   const entry=await call('parking/checkin','POST',{shift_id:session.shift.id,identifier_type:'Plate',identifier:data.plate_number,vehicle_type:data.vehicle_type,base_fee:(Number(data.fee)*data.quantity).toFixed(2)},session,{'Idempotency-Key':crypto.randomUUID()});
+   assert.equal(entry.status,200,JSON.stringify(entry.data));
+   const checkout={shift_id:session.shift.id,stay_id:entry.data.stay.id,quote_fingerprint:entry.data.stay.quote_fingerprint,payment:data.payment,lost_ticket:false};
+   const first=await call('parking/checkout','POST',checkout,session,extra),second=await call('parking/checkout','POST',checkout,session,extra);
+   assert.equal(first.status,200,JSON.stringify(first.data));assert.equal(second.status,200,JSON.stringify(second.data));
+   saved={status:first.status,data:{record:sql.prepare('SELECT * FROM parking_collections WHERE id=?').get(first.data.stay.collection_id)}};dup={status:second.status,data:{duplicate:second.data.duplicate,record:saved.data.record}};
+   assert.equal((await call('parking/checkout','POST',{...checkout,payment:'0.00'},session,extra)).status,409);
+  }else{saved=await call('records/'+kind,'POST',payload,session,extra);dup=await call('records/'+kind,'POST',payload,session,extra);}
+assert.equal(saved.status,200,module+': '+JSON.stringify(saved.data));
+  assert.equal(dup.status,200);assert.equal(dup.data.duplicate,true);assert.equal(dup.data.record.id,saved.data.record.id);
+  if(kind!=='parking')assert.equal((await call('records/'+kind,'POST',{...payload,payment:'0.00',passenger_count:21},session,extra)).status,409);
   assert.equal((await call('records/'+kind,'GET',undefined,session)).data.records.length,1);
   if(kind==='parking')assert.equal(saved.data.record.area_id,module==='Parking A'?1:2);
   if(kind==='terminal'){assert.equal(saved.data.record.total,4500);assert.equal(saved.data.record.ticket_start,'000001');assert.equal(saved.data.record.ticket_end,'000003');assert.equal(saved.data.record.change_amount,500);}
@@ -96,7 +107,7 @@ test('End shifts, reject late payments and notify admin once',async()=>{
  const shift=sql.prepare('SELECT * FROM shifts WHERE id=?').get(s.shift.id);assert.equal(shift.total_transactions,1);assert.equal(shift.total_collection,4000);assert.equal(shift.status,'Ended');
  assert.equal((await call('shift/end','POST',{shift_id:s.shift.id},s)).status,200);
  assert.equal(sql.prepare("SELECT COUNT(*) n FROM staff_login_notifications WHERE event_type='shift_end'").get().n,1);
- assert.equal((await call('records/parking','POST',{shift_id:s.shift.id,vehicle_type:'Car',fee:'20.00',quantity:1,payment:'20.00'},s,{'Idempotency-Key':crypto.randomUUID()})).status,409);
+ assert.equal((await call('parking/checkin','POST',{shift_id:s.shift.id,identifier_type:'Plate',identifier:'ENDED-001',vehicle_type:'Car',base_fee:'20.00'},s,{'Idempotency-Key':crypto.randomUUID()})).status,409);
  const a=users.Admin;const n=await call('notifications','GET',undefined,a);assert.ok(n.data.unread_count>0);
  const cleared=await call('notifications','POST',{action:'clear',through_id:n.data.latest_id},a);assert.equal(cleared.data.unread_count,0);assert.equal(cleared.data.notifications.length,0);
 });
@@ -125,8 +136,9 @@ test('Original overview cards, search filters and archive folder permissions',as
 test('Settings, logo, logout and inactivity',async()=>{
  const a=users.Admin;
  for(const data of[{section:'appearance',admin_appearance:'glass'},{section:'security',session_timeout:15},{section:'notifications',notify_staff_login:true,notify_staff_shift_end:true},{section:'terminal',terminal_name:'Terminal Management',terminal_address:'City',terminal_email:'admin@example.test'}])assert.equal((await call('settings','POST',data,a)).status,200);
- const logo=await call('logo','POST',{mime:'image/png',data:btoa(String.fromCharCode(137,80,78,71,13,10,26,10,0,0,0,0))},a);assert.equal(logo.status,200,JSON.stringify(logo.data));
- const image=await worker.fetch(new Request('https://terminal.test/api/branding/logo'),env);assert.equal(image.status,200);assert.equal((await image.arrayBuffer()).byteLength,12);
+ const logo=await call('logo','POST',{slot:'sidebar_logo',operation:'upload',mime:'image/png',data:'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aS3cAAAAASUVORK5CYII='},a);assert.equal(logo.status,200,JSON.stringify(logo.data));
+ const image=await worker.fetch(new Request('https://terminal.test/api/branding/logo?slot=sidebar_logo'),env);assert.equal(image.status,200);assert.equal((await image.arrayBuffer()).byteLength,68);
  const s=users['Parking B'];assert.equal((await call('logout','POST',{},s)).status,200);assert.equal((await call('me','GET',undefined,s)).status,401);
  const t=await sign('test2');sql.exec('UPDATE sessions SET last_activity=1');assert.equal((await call('me','GET',undefined,t)).status,401);
 });
+

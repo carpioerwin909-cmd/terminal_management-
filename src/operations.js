@@ -30,6 +30,7 @@ export async function endShift(env,ctx,body){
 }
 function assertInsert(db,table,key){return stmt(db,'UPDATE request_keys SET actor_id=CASE WHEN EXISTS(SELECT 1 FROM '+table+' WHERE request_key=?) THEN actor_id ELSE 0 END WHERE key=?',[key,key]);}
 export async function collect(request,env,ctx,kind,b){
+ if(kind==='parking')fail(400,'Use vehicle check-in and checkout to record parking payments.');
  const s=checkModule(ctx.user,kind),user=ctx.user,key=request.headers.get('Idempotency-Key');if(!key||!/^[a-zA-Z0-9_-]{16,100}$/.test(key))fail(400,'A valid submission key is required.');
  const payloadHash=await sha(JSON.stringify(b));const existing=await one(env.DB,'SELECT * FROM request_keys WHERE key=?',[key]);
  const duplicate=async row=>{if(row.actor_id!==user.id||row.kind!==kind||row.payload_hash!==payloadHash)fail(409,'This submission key was used for different data.');return{record:await one(env.DB,'SELECT * FROM '+s.table+' WHERE request_key=?',[key]),duplicate:true};};
