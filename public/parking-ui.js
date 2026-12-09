@@ -30,11 +30,22 @@ export function installParkingUI(h){
  }
  async function mount(root,changed=async()=>{}){
   clearInterval(timer);let filters={},page=1;root.innerHTML=panel();
+  if(S.user.role==='Admin'){
+   root.querySelector('.parking-panel').classList.add('parking-time-panel');
+   const title=root.querySelector('.card-title');
+   title.innerHTML='<div><h2><i class="bi bi-clock-history me-2"></i>Parking Activity <span class="pt-count" id="parking-active"></span></h2><p class="pt-subtitle">Entry times stay saved even if a customer loses the ticket. Base fee + ₱5 at 3 hours, ₱10 at 6 hours, ₱15 at 9 hours.</p></div>';
+   root.querySelector('.card-body>.parking-note').remove();
+   const tools=root.querySelector('.parking-tools');tools.classList.add('pt-tools');
+   const labels=tools.querySelectorAll('label');labels[0].classList.add('pt-grow');labels[0].firstChild.textContent='Lost ticket? Search plate, parking reference or vehicle notes';labels[0].querySelector('input').placeholder='e.g. ABC-123 or parking reference';
+   labels[1].firstChild.textContent='Show';labels[2].firstChild.textContent='Parking area';tools.insertBefore(labels[2],labels[1]);
+   const options=labels[1].querySelectorAll('option');['Currently Parked','Checked Out / Paid','All Parking Records'].forEach((text,i)=>{options[i].value=['Parked','Paid','All'][i];options[i].textContent=text;});
+   tools.querySelectorAll('input').forEach(e=>e.classList.add('form-control'));tools.querySelectorAll('select').forEach(e=>e.classList.add('form-select'));tools.querySelectorAll('button').forEach(e=>e.classList.add('btn-clear'));
+  }
   async function load(next=page){
    page=next;const r=await api('parking?'+new URLSearchParams({...filters,page}));if(!root.isConnected)return;
    $('#parking-active',root).textContent=r.active_count+' parked';
    const records=r.records.map(row=>({...row,elapsed:duration(row.duration_seconds),status_label:row.status+(row.lost_ticket?' · Lost ticket':'')}));
-   $('#parking-list',root).innerHTML=table([['reference_no','Reference'],['identifier','Plate / ID'],['vehicle_type','Vehicle'],['area_name','Area'],['checked_in_at','Entry Time'],['elapsed','Duration'],['base_fee','Base Fee','money'],['surcharge','Additional Fee','money'],['total','Total','money'],['status_label','Status']],records,row=>'<button type="button" data-parking-print="'+row.id+'">'+(row.status==='Paid'?'Receipt':'Entry slip')+'</button>'+(S.user.role==='Staff'&&row.status==='Parked'?'<button type="button" data-parking-checkout="'+row.id+'">Checkout</button>':'')+(S.user.role==='Admin'?'<button type="button" data-parking-history="'+row.id+'">History</button>'+(row.status==='Parked'?'<button type="button" data-parking-correct="'+row.id+'">Correct time</button>':''):'') )+pager(r);
+   $('#parking-list',root).innerHTML=table([['reference_no','Reference'],['identifier','Plate / ID'],['vehicle_type','Vehicle'],['area_name','Area'],['checked_in_at','Entry Time'],['elapsed','Duration'],['base_fee','Base Fee','money'],['surcharge','Additional Fee','money'],['total','Total','money'],['status_label','Status']],records,row=>'<button type="button" data-parking-print="'+row.id+'">'+(row.status==='Paid'?'Receipt':'Entry slip')+'</button>'+(S.user.role==='Staff'&&row.status==='Parked'?'<button type="button" data-parking-checkout="'+row.id+'">Checkout</button>':'')+(S.user.role==='Admin'?'<button type="button" data-parking-history="'+row.id+'">History</button>'+(row.status==='Parked'?'<button type="button" data-parking-correct="'+row.id+'">Correct time</button>':''):'') )+pager(r);if(S.user.role==='Admin'){const t=$('#parking-list table',root);t.classList.add('pt-table');const heads=t.querySelectorAll('th');heads[0].textContent='Parking Reference';heads[1].textContent='Plate / Vehicle ID';const pg=$('#parking-list .pagination',root);pg.classList.add('pt-pagination');$$('button',pg).forEach(e=>e.classList.add('btn-clear'));$$('.actions button',root).forEach(e=>e.classList.add('pt-action'));}
    $$('[data-page]',root).forEach(b=>b.onclick=()=>load(Number(b.dataset.page)).catch(e=>toast(e.message)));
    $$('[data-parking-print]',root).forEach(b=>b.onclick=()=>api('parking/'+b.dataset.parkingPrint).then(r=>receipt(r.stay)).catch(e=>toast(e.message)));
    $$('[data-parking-checkout]',root).forEach(b=>b.onclick=()=>checkout(b.dataset.parkingCheckout,async()=>{await load();await changed();}).catch(e=>toast(e.message)));

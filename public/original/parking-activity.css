@@ -1,0 +1,200 @@
+
+:root { --nm-primary:#a9002b; --nm-primary-dark:#860023; --nm-text:#1d2c44; --nm-muted:#76839a; --nm-line:#e6eaf1; --nm-bg:#f5f7fb; --nm-shadow:0 4px 18px rgba(18,32,60,.045); }
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--nm-bg);color:var(--nm-text)}
+.content{flex:1;min-width:0}
+.market-setup{max-width:1900px;margin:0 auto;padding:19px clamp(14px,2vw,28px) 38px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--nm-text)}
+/* Clean standalone page heading (no duplicate shared admin header). */
+.market-setup .page-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 18px;margin-bottom:17px;background:#fff;border:1px solid var(--nm-line);border-radius:12px;box-shadow:0 3px 12px rgba(21,34,63,.035);overflow:hidden}
+.market-setup .page-heading:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--nm-primary)}
+.market-setup .page-heading-main{flex:1;min-width:0}
+.market-setup .eyebrow{margin:0 0 5px;display:flex;align-items:center;gap:7px;color:var(--nm-primary);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.market-setup .eyebrow i{font-size:12px}
+.market-setup .page-heading h1{margin:0;color:#17233b;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.market-setup .page-heading p{margin:5px 0 0;color:var(--nm-muted);font-size:11px;line-height:1.45}
+.market-setup .heading-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.market-setup .heading-date{display:inline-flex;align-items:center;gap:8px;min-height:39px;padding:9px 11px;background:#fafbfc;border:1px solid var(--nm-line);border-radius:8px;color:#43516b;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.market-setup .heading-date i{color:var(--nm-primary);font-size:13px}
+.market-setup .heading-separator{color:#c1cbd7;font-weight:400}
+.market-setup .btn-heading{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:0 13px;border-radius:8px;background:var(--nm-primary);color:#fff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap;transition:.16s}
+.market-setup .btn-heading:hover{background:var(--nm-primary-dark);color:#fff}
+.market-setup .section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px 1px}
+.market-setup .section-heading strong{color:#1b2940;font-size:12px;font-weight:800}
+.market-setup .section-heading small{color:#8a96a9;font-size:10px}
+/* Match the compact 5-card strip on Passenger / Parking Records pages. */
+.market-setup .summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 19px}
+.market-setup .summary-card{position:relative;display:flex;align-items:flex-start;gap:9px;min-width:0;min-height:93px;padding:13px 12px 11px;background:#fff;border:1px solid var(--nm-line);border-radius:11px;box-shadow:0 3px 12px rgba(21,34,63,.035);overflow:hidden;transition:box-shadow .16s,transform .16s}
+.market-setup .summary-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#e9edf2}
+.market-setup .summary-card:nth-child(1):before,.market-setup .summary-card:nth-child(4):before{background:var(--nm-primary)}
+.market-setup .summary-card:hover{transform:translateY(-2px);box-shadow:0 11px 25px rgba(21,34,63,.075)}
+.market-setup .summary-card>div:last-child{min-width:0;flex:1}
+.market-setup .summary-icon{flex:0 0 34px;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:16px}
+.market-setup .summary-icon.purple{background:#fce9ef;color:var(--nm-primary)}
+.market-setup .summary-icon.green{background:#e6f7ef;color:#18a268}
+.market-setup .summary-icon.orange{background:#fff2df;color:#d98614}
+.market-setup .summary-icon.blue{background:#eef0fe;color:#6760b8}
+.market-setup .summary-icon.cyan{background:#e7f5f8;color:#148ba3}
+.market-setup .summary-label{margin:1px 0 4px;color:#67758b;font-size:10px;font-weight:700;line-height:1.4}
+.market-setup .summary-value{margin:0;color:#19263e;font-size:20px;line-height:1.1;font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.market-setup .summary-note{margin-top:7px;color:#8793a5;font-size:9px;line-height:1.4}
+/* Data grid keeps the night-market list and side registration form. */
+.market-setup .content-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);align-items:stretch;gap:16px}
+.market-setup .content-grid>div{min-width:0}
+/* Stretch Registered Stalls down to the bottom of the Note card on the right. */
+.market-setup .content-grid>.panel:first-child{display:flex;flex-direction:column;min-height:0}
+.market-setup .content-grid>.panel:first-child>.panel-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.market-setup .content-grid>.panel:first-child .table-shell{flex:1;min-height:0;overflow-x:auto;overflow-y:auto}
+.market-setup .content-grid>.panel:first-child .table-footer{margin-top:auto;flex-shrink:0}
+
+.market-setup .panel{min-width:0;overflow:hidden;background:#fff;border:1px solid var(--nm-line);border-radius:13px;box-shadow:var(--nm-shadow)}
+.market-setup .panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:14px 18px;background:#fff;border-bottom:1px solid #edf0f5}
+.market-setup .panel-title{display:flex;align-items:center;gap:9px;margin:0;color:#1c2940;font-size:13px;font-weight:800}
+.market-setup .panel-title i{font-size:15px;color:var(--nm-primary)}
+.market-setup .panel-subtitle{margin:4px 0 0;color:#8592a6;font-size:10px}
+.market-setup .panel-body{padding:17px 18px}
+.market-setup .table-panel-header{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.market-setup .tools{display:grid;grid-template-columns:minmax(160px,1fr) 135px auto;gap:9px;width:100%}
+.market-setup .search-wrap{position:relative;min-width:0}
+.market-setup .search-wrap i{position:absolute;top:50%;right:12px;transform:translateY(-50%);pointer-events:none;color:#8996aa;font-size:13px}
+.market-setup .search-wrap input{padding-right:33px}
+.market-setup .form-control,.market-setup .form-select{min-height:36px;border:1px solid #dfe5ee;border-radius:8px;color:#293953;background:#fff;font-size:11px}
+.market-setup .form-control:focus,.market-setup .form-select:focus{border-color:var(--nm-primary);box-shadow:0 0 0 3px rgba(169,0,43,.08)}
+.market-setup .btn-export{height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe5ee;border-radius:8px;background:#fff;color:#44536b;font-size:10px;font-weight:800;white-space:nowrap}
+.market-setup .btn-export:hover{background:#fafbfe;border-color:#ccd3df}
+.market-setup .table-shell{overflow-x:auto;border:1px solid #e9edf3;border-radius:9px}
+.market-setup .stalls-table{min-width:760px;width:100%;margin:0;border-collapse:collapse}
+.market-setup .stalls-table thead th{padding:12px 10px;border:0;border-bottom:1px solid #e7ebf2;white-space:nowrap;background:#fafbfe;color:#617089;font-size:10px;font-weight:800;letter-spacing:.02em}
+.market-setup .stalls-table tbody td{padding:11px 10px;vertical-align:middle;border-color:#edf0f5;color:#3c4b64;font-size:10px}
+.market-setup .stalls-table tbody tr:last-child td{border-bottom:0}
+.market-setup .stalls-table tbody tr:hover td{background:#fdf9fa}
+.market-setup .stall-number{display:inline-flex;align-items:center;padding:5px 8px;border:1px solid #f0d7e0;background:#fff3f6;color:#912342;border-radius:6px;font-size:10px;font-weight:800;white-space:nowrap}
+.market-setup .owner-name{color:#22314a;font-weight:700}
+.market-setup .amount-cell{color:#27354c;font-weight:800;white-space:nowrap}
+.market-setup .status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:800;white-space:nowrap}
+.market-setup .status-badge:before{content:"";display:block;width:6px;height:6px;border-radius:50%}
+.market-setup .status-active{background:#e8f7ee;color:#139154}
+.market-setup .status-active:before{background:#16b364}
+.market-setup .status-inactive{background:#ffe9ee;color:#cf4662}
+.market-setup .status-inactive:before{background:#ec5973}
+.market-setup .action-group{display:flex;align-items:center;gap:6px}
+.market-setup .action-btn{width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid #dfe5ee;border-radius:7px;color:#526078;background:#fff;text-decoration:none;font-size:13px;transition:.15s}
+.market-setup .action-btn:hover{border-color:#e9bccb;background:#fff4f7;color:var(--nm-primary)}
+.market-setup .action-btn.delete{border-color:#f3d8e0;background:#fff7f9;color:#c63458}
+.market-setup .action-btn.delete:hover{background:#ffeff3;color:#ac2344}
+.market-setup .table-footer{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:13px 0 0;color:#76849a;font-size:10px}
+.market-setup .pagination-custom{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.market-setup .page-button{min-width:29px;height:29px;padding:0 8px;border:1px solid #e0e6ef;border-radius:7px;background:#fff;color:#42506b;font-size:10px;font-weight:700}
+.market-setup .page-button.active{border-color:var(--nm-primary);background:var(--nm-primary);color:#fff}
+.market-setup .page-button:disabled{opacity:.45}
+/* Registration side panel */
+.market-setup .form-panel{scroll-margin-top:16px}
+.market-setup .form-panel .panel-body{padding:18px}
+.market-setup .form-title{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:13px;font-weight:800;color:#19283f}
+.market-setup .form-title i{color:var(--nm-primary);font-size:15px}
+.market-setup .form-description{margin:0 0 17px;color:#8591a4;font-size:10px;line-height:1.6}
+.market-setup .form-label{margin-bottom:6px;font-size:10px;font-weight:800;color:#3e4c64}
+.market-setup .form-panel .mb-3{margin-bottom:13px!important}
+.market-setup .form-panel .form-control,.market-setup .form-panel .form-select{min-height:39px;font-size:11px}
+.market-setup .btn-add{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:39px;margin-top:8px;border:0;border-radius:8px;background:var(--nm-primary);color:#fff;font-size:11px;font-weight:800;transition:.15s}
+.market-setup .btn-add:hover{background:var(--nm-primary-dark)}
+.market-setup .btn-reset{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:36px;margin-top:10px;border:1px solid #dfe5ee;border-radius:8px;color:#60708a;background:#fff;font-size:10px;font-weight:800}
+.market-setup .btn-reset:hover{background:#f8f9fc}
+.market-setup .note-card{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:13px 14px;border:1px solid #e5e9f1;border-radius:10px;background:#fff;color:#60708a}
+.market-setup .note-card>i{font-size:16px;color:var(--nm-primary)}
+.market-setup .note-card strong{display:block;margin-bottom:4px;font-size:11px;color:#293952}
+.market-setup .note-card p{margin:0;font-size:10px;line-height:1.6}
+.market-setup .alert{border:0;border-radius:9px;font-size:12px;padding:12px 14px}
+
+.market-setup .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.market-setup .content-grid{grid-template-columns:minmax(0,1fr) minmax(290px,340px);align-items:start}
+.market-setup .content-grid>.panel:first-child{min-height:100%}
+.market-setup .stalls-table{min-width:700px}
+.market-setup .stalls-table tbody td{line-height:1.6}
+.market-setup .market-name{display:block;max-width:230px;overflow-wrap:anywhere;color:#22314a;font-weight:700;font-size:11px}
+.market-setup .market-description{max-width:230px;margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#8592a6;font-size:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.market-setup .market-location{max-width:180px;overflow-wrap:anywhere}
+.market-setup .action-group{flex-wrap:nowrap}
+.market-setup .action-group form{margin:0}
+.market-setup .action-btn{flex-shrink:0}
+.market-setup .market-filters{margin:0}
+.market-setup .table-footer{padding-top:15px}
+.market-setup .pagination-custom{margin:0;padding:0;list-style:none}
+.market-setup .page-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.market-setup .page-button[aria-disabled="true"]{pointer-events:none;opacity:.45}
+.market-setup .field-required{color:var(--nm-primary)}
+.market-setup .form-panel textarea.form-control{min-height:94px;resize:vertical;line-height:1.6}
+.market-setup .field-help{margin:-6px 0 13px;color:#8591a4;font-size:10px;line-height:1.6}
+.market-setup .btn-add,.market-setup .btn-reset{cursor:pointer;text-decoration:none}
+.market-setup .action-btn:focus-visible,.market-setup .btn-heading:focus-visible,.market-setup .page-button:focus-visible,.market-setup .btn-add:focus-visible,.market-setup .btn-reset:focus-visible{outline:3px solid #c9a84c;outline-offset:3px}
+@media(max-width:1470px){.market-setup .content-grid{grid-template-columns:minmax(0,1fr) 305px}.market-setup .tools{grid-template-columns:minmax(140px,1fr) 130px auto}}
+@media(max-width:1270px){.market-setup .content-grid{grid-template-columns:1fr}.market-setup .content-grid>.panel:first-child{min-height:0}.market-setup .content-grid>.panel:first-child .table-shell{flex:0 1 auto}}
+@media(max-width:850px){.market-setup .page-heading{flex-direction:column;align-items:stretch}.market-setup .heading-meta{justify-content:flex-end}}
+@media(max-width:650px){.market-setup{padding:13px 12px 28px}.market-setup .page-heading{padding:13px 15px}.market-setup .page-heading h1{font-size:20px}.market-setup .summary-grid{gap:8px;grid-template-columns:1fr}.market-setup .summary-card{min-height:80px;padding:12px 10px}.market-setup .panel-header{padding:14px}.market-setup .panel-body{padding:13px}.market-setup .tools{grid-template-columns:1fr auto}.market-setup .tools .search-wrap{grid-column:1/-1}.market-setup .table-footer{flex-direction:column;align-items:flex-start}}
+
+/* Scoped additions to the existing Parking A/B design. */
+.parking-time-panel{margin:0 0 18px!important;min-width:0;background:#fff;border:1px solid #e6eaf1;border-radius:15px;box-shadow:0 7px 22px #0f172a0b;overflow:hidden}
+.parking-time-panel .card-title{padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #edf0f5}
+.parking-time-panel .card-title h2{margin:0;font-size:14px;font-weight:800;color:#17233b}
+.parking-time-panel .card-body{padding:19px}
+.parking-time-panel .pt-subtitle{margin:7px 0 0;font-size:11px;line-height:1.6;color:#718096}
+.parking-time-panel .pt-count{font-size:10px;color:#a9002b;background:#fff0f4;border-radius:6px;padding:4px 7px;margin-left:7px;white-space:nowrap}
+.parking-time-panel .pt-tools{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.parking-time-panel .pt-tools label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:#4b5971;min-width:145px}
+.parking-time-panel .pt-tools .pt-grow{flex:1;min-width:220px}
+.parking-time-panel .form-control,.parking-time-panel .form-select{font-size:12px;min-height:38px;border:1px solid #dfe5ee;border-radius:8px}
+.parking-time-panel .btn-clear{padding:9px 13px;border:1px solid #dfe5ee;border-radius:8px;color:#45516b;background:#fff;font-size:11px;min-height:38px}
+.parking-time-panel .table-wrap{overflow:auto;width:100%;max-width:100%}
+.parking-time-panel .pt-table{width:100%;min-width:1130px;border-collapse:collapse;white-space:nowrap}
+.parking-time-panel .pt-table th{padding:12px;background:#fafbfe;border-bottom:1px solid #e6eaf1;color:#35405b;font-size:10px;text-align:left}
+.parking-time-panel .pt-table td{padding:12px;border-bottom:1px solid #edf0f5;color:#3c4964;font-size:11px;vertical-align:middle}
+.parking-time-panel .pt-table td strong{color:#17233b}
+.parking-time-panel .pt-table td small{display:block;margin-top:4px;color:#8490a5;font-size:10px;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.parking-time-panel .pt-table .pt-notes{white-space:normal;overflow-wrap:anywhere}
+.parking-time-panel .pt-empty{text-align:center;padding:30px!important;color:#8490a5!important}
+.pt-state{display:inline-flex;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:700;background:#fff0d9;color:#ae7514}
+.pt-state.paid{background:#e7f7ee;color:#168b53}
+.pt-action{display:inline-flex;align-items:center;gap:5px;border-radius:7px;padding:7px 10px;min-height:32px;border:1px solid #dfe5ee;background:white;color:#41516d;text-decoration:none;font-size:11px;margin:2px}
+.pt-action.primary,.pt-primary{background:#a9002b;color:white;border:1px solid #a9002b}
+.pt-primary{padding:10px 16px;font-size:12px;font-weight:700;border-radius:8px}
+.pt-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:15px;color:#7a879a;font-size:10px}
+.pt-pagination>div{display:flex;gap:6px}
+.pt-footnote{font-size:10px;color:#7b879c;line-height:1.6;margin:15px 0 0}
+.pt-message{padding:12px 14px;border:1px solid #d1ead9;border-radius:9px;background:#effaf3;color:#267b48;font-size:12px;line-height:1.7;margin-bottom:15px}
+.pt-message.error{border-color:#f0d4dc;background:#fff3f5;color:#af2644}
+.pt-message a{font-weight:700;color:inherit;margin-left:10px}
+.pt-modal .modal-content{border:0;border-radius:15px;overflow:hidden;box-shadow:0 25px 70px #15213a33}
+.pt-modal .modal-header{background:#a9002b;color:white;padding:17px 20px;border:0}
+.pt-modal .modal-title{font-size:15px;font-weight:800}
+.pt-modal .btn-close{filter:brightness(0) invert(1)}
+.pt-modal .modal-body{padding:20px;max-height:calc(100dvh - 150px);overflow:auto}
+.pt-modal label{font-size:11px;font-weight:700;color:#37435d;margin-bottom:6px;display:block}
+.pt-modal .form-control,.pt-modal .form-select{font-size:12px;min-height:40px;border:1px solid #dce3ed;border-radius:8px}
+.pt-modal small{font-size:10px;color:#8290a5;display:block;line-height:1.6;margin-top:5px}
+.pt-explanation{background:#f4f7fc;border:1px solid #e2e9f4;color:#5c6d87;border-radius:8px;padding:12px;font-size:11px;line-height:1.7;margin-bottom:18px}
+.pt-form-error{color:#b12646;font-size:12px;white-space:pre-wrap;margin:12px 0;line-height:1.6}
+.pt-form-error:empty{display:none}
+.pt-quote{background:#f7f9fc;border:1px solid #e7ebf2;border-radius:10px;padding:14px;margin-bottom:18px}
+.pt-quote-row{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;font-size:12px;padding:9px 0;border-bottom:1px solid #e6ebf3}
+.pt-quote-row:last-child{border:0}
+.pt-quote-row span{color:#738096}
+.pt-quote-row strong{text-align:right;overflow-wrap:anywhere}
+.pt-quote-row.total{font-size:16px;color:#a9002b;border-top:1px solid #e1d3da}
+.pt-quote-row.total span{color:#a9002b;font-weight:700}
+.pt-checkbox{display:flex!important;align-items:center;gap:8px;margin:17px 0!important;line-height:1.5}
+.pt-checkbox input{width:17px;height:17px;flex-shrink:0}
+.pt-history-item{padding:14px 0;border-bottom:1px solid #e7ebf2;font-size:12px}
+.pt-history-item:last-child{border:0}
+.pt-history-item>strong{color:#a9002b}
+.pt-history-item small{margin:4px 0 10px}
+.pt-history-item dl{margin:0;display:grid;grid-template-columns:140px 1fr;gap:5px 12px;font-size:11px}
+.pt-history-item dt{font-weight:600;color:#738096}
+.pt-history-item dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+body.admin-glass .parking-time-panel{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42));border:1px solid #ffffffd9;backdrop-filter:blur(20px);border-radius:16px}
+body.admin-glass .parking-time-panel .card-title,body.admin-glass .parking-time-panel td{border-color:#706c8f20}
+body.admin-glass .parking-time-panel th{background:#f6f4fba6}
+@media(max-width:850px){.pt-modal .form-control,.pt-modal .form-select,.parking-time-panel .form-control,.parking-time-panel .form-select{font-size:16px!important;min-height:44px}.pt-modal .modal-content{max-height:calc(100dvh - 24px)}.pt-modal .modal-body{min-height:0;max-height:none;overflow:auto}.pt-modal .modal-dialog{width:calc(100% - 24px);margin:12px auto}.pt-modal .modal-content{display:flex;flex-direction:column}.pt-modal .modal-header{flex-shrink:0}}
+@media(max-width:650px){.parking-time-panel .card-title{align-items:stretch;flex-direction:column}.parking-time-panel .card-body{padding:14px}.parking-time-panel .pt-tools{flex-direction:column;align-items:stretch}.parking-time-panel .pt-tools .pt-grow{min-width:0}.parking-time-panel .pt-tools label{min-width:0}.pt-pagination{align-items:flex-start;flex-direction:column}.pt-history-item dl{grid-template-columns:1fr;gap:4px}.pt-quote-row{font-size:11px}.pt-modal .modal-body{padding:16px}}
+
+
+.parking-activity-page .parking-tools{margin:0 0 17px;gap:9px}.parking-activity-page .parking-panel .parking-tools button{font-size:11px;min-height:38px}.parking-activity-page .parking-panel .pt-tools input,.parking-activity-page .parking-panel .pt-tools select{padding:8px 12px}.parking-activity-page .parking-panel .pagination{margin:0}.parking-activity-page .parking-panel .actions{display:flex;gap:0}.parking-activity-page .parking-panel .parking-note{font-size:10px;margin:15px 0 0}.parking-activity-page .parking-panel th,.parking-activity-page .parking-panel td{line-height:1.5}.parking-activity-page .parking-panel .card-title{margin:0}.parking-activity-page .parking-panel .pt-count{font-weight:700}
+.parking-activity-page .parking-panel .btn-clear{display:inline-flex!important;align-items:center;justify-content:center;position:static!important;visibility:visible!important;opacity:1!important;color:#45516b!important;background:#fff!important;border:1px solid #dfe5ee!important;padding:9px 13px!important;font-size:11px!important;min-height:38px;white-space:nowrap}.parking-activity-page .parking-panel .btn-clear:disabled{opacity:.5!important}.parking-activity-page .pt-table th:nth-child(3){min-width:100px}

@@ -1,0 +1,64 @@
+/* Scoped additions to the existing Parking A/B design. */
+.parking-time-panel{margin:0 0 18px!important;min-width:0;background:#fff;border:1px solid #e6eaf1;border-radius:15px;box-shadow:0 7px 22px #0f172a0b;overflow:hidden}
+.parking-time-panel .card-title{padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #edf0f5}
+.parking-time-panel .card-title h2{margin:0;font-size:14px;font-weight:800;color:#17233b}
+.parking-time-panel .card-body{padding:19px}
+.parking-time-panel .pt-subtitle{margin:7px 0 0;font-size:11px;line-height:1.6;color:#718096}
+.parking-time-panel .pt-count{font-size:10px;color:#a9002b;background:#fff0f4;border-radius:6px;padding:4px 7px;margin-left:7px;white-space:nowrap}
+.parking-time-panel .pt-tools{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.parking-time-panel .pt-tools label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:#4b5971;min-width:145px}
+.parking-time-panel .pt-tools .pt-grow{flex:1;min-width:220px}
+.parking-time-panel .form-control,.parking-time-panel .form-select{font-size:12px;min-height:38px;border:1px solid #dfe5ee;border-radius:8px}
+.parking-time-panel .btn-clear{padding:9px 13px;border:1px solid #dfe5ee;border-radius:8px;color:#45516b;background:#fff;font-size:11px;min-height:38px}
+.parking-time-panel .table-wrap{overflow:auto;width:100%;max-width:100%}
+.parking-time-panel .pt-table{width:100%;min-width:1130px;border-collapse:collapse;white-space:nowrap}
+.parking-time-panel .pt-table th{padding:12px;background:#fafbfe;border-bottom:1px solid #e6eaf1;color:#35405b;font-size:10px;text-align:left}
+.parking-time-panel .pt-table td{padding:12px;border-bottom:1px solid #edf0f5;color:#3c4964;font-size:11px;vertical-align:middle}
+.parking-time-panel .pt-table td strong{color:#17233b}
+.parking-time-panel .pt-table td small{display:block;margin-top:4px;color:#8490a5;font-size:10px;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.parking-time-panel .pt-table .pt-notes{white-space:normal;overflow-wrap:anywhere}
+.parking-time-panel .pt-empty{text-align:center;padding:30px!important;color:#8490a5!important}
+.pt-state{display:inline-flex;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:700;background:#fff0d9;color:#ae7514}
+.pt-state.paid{background:#e7f7ee;color:#168b53}
+.pt-action{display:inline-flex;align-items:center;gap:5px;border-radius:7px;padding:7px 10px;min-height:32px;border:1px solid #dfe5ee;background:white;color:#41516d;text-decoration:none;font-size:11px;margin:2px}
+.pt-action.primary,.pt-primary{background:#a9002b;color:white;border:1px solid #a9002b}
+.pt-primary{padding:10px 16px;font-size:12px;font-weight:700;border-radius:8px}
+.pt-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:15px;color:#7a879a;font-size:10px}
+.pt-pagination>div{display:flex;gap:6px}
+.pt-footnote{font-size:10px;color:#7b879c;line-height:1.6;margin:15px 0 0}
+.pt-message{padding:12px 14px;border:1px solid #d1ead9;border-radius:9px;background:#effaf3;color:#267b48;font-size:12px;line-height:1.7;margin-bottom:15px}
+.pt-message.error{border-color:#f0d4dc;background:#fff3f5;color:#af2644}
+.pt-message a{font-weight:700;color:inherit;margin-left:10px}
+.pt-modal .modal-content{border:0;border-radius:15px;overflow:hidden;box-shadow:0 25px 70px #15213a33}
+.pt-modal .modal-header{background:#a9002b;color:white;padding:17px 20px;border:0}
+.pt-modal .modal-title{font-size:15px;font-weight:800}
+.pt-modal .btn-close{filter:brightness(0) invert(1)}
+.pt-modal .modal-body{padding:20px;max-height:calc(100dvh - 150px);overflow:auto}
+.pt-modal label{font-size:11px;font-weight:700;color:#37435d;margin-bottom:6px;display:block}
+.pt-modal .form-control,.pt-modal .form-select{font-size:12px;min-height:40px;border:1px solid #dce3ed;border-radius:8px}
+.pt-modal small{font-size:10px;color:#8290a5;display:block;line-height:1.6;margin-top:5px}
+.pt-explanation{background:#f4f7fc;border:1px solid #e2e9f4;color:#5c6d87;border-radius:8px;padding:12px;font-size:11px;line-height:1.7;margin-bottom:18px}
+.pt-form-error{color:#b12646;font-size:12px;white-space:pre-wrap;margin:12px 0;line-height:1.6}
+.pt-form-error:empty{display:none}
+.pt-quote{background:#f7f9fc;border:1px solid #e7ebf2;border-radius:10px;padding:14px;margin-bottom:18px}
+.pt-quote-row{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;font-size:12px;padding:9px 0;border-bottom:1px solid #e6ebf3}
+.pt-quote-row:last-child{border:0}
+.pt-quote-row span{color:#738096}
+.pt-quote-row strong{text-align:right;overflow-wrap:anywhere}
+.pt-quote-row.total{font-size:16px;color:#a9002b;border-top:1px solid #e1d3da}
+.pt-quote-row.total span{color:#a9002b;font-weight:700}
+.pt-checkbox{display:flex!important;align-items:center;gap:8px;margin:17px 0!important;line-height:1.5}
+.pt-checkbox input{width:17px;height:17px;flex-shrink:0}
+.pt-history-item{padding:14px 0;border-bottom:1px solid #e7ebf2;font-size:12px}
+.pt-history-item:last-child{border:0}
+.pt-history-item>strong{color:#a9002b}
+.pt-history-item small{margin:4px 0 10px}
+.pt-history-item dl{margin:0;display:grid;grid-template-columns:140px 1fr;gap:5px 12px;font-size:11px}
+.pt-history-item dt{font-weight:600;color:#738096}
+.pt-history-item dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+body.admin-glass .parking-time-panel{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42));border:1px solid #ffffffd9;backdrop-filter:blur(20px);border-radius:16px}
+body.admin-glass .parking-time-panel .card-title,body.admin-glass .parking-time-panel td{border-color:#706c8f20}
+body.admin-glass .parking-time-panel th{background:#f6f4fba6}
+@media(max-width:850px){.pt-modal .form-control,.pt-modal .form-select,.parking-time-panel .form-control,.parking-time-panel .form-select{font-size:16px!important;min-height:44px}.pt-modal .modal-content{max-height:calc(100dvh - 24px)}.pt-modal .modal-body{min-height:0;max-height:none;overflow:auto}.pt-modal .modal-dialog{width:calc(100% - 24px);margin:12px auto}.pt-modal .modal-content{display:flex;flex-direction:column}.pt-modal .modal-header{flex-shrink:0}}
+@media(max-width:650px){.parking-time-panel .card-title{align-items:stretch;flex-direction:column}.parking-time-panel .card-body{padding:14px}.parking-time-panel .pt-tools{flex-direction:column;align-items:stretch}.parking-time-panel .pt-tools .pt-grow{min-width:0}.parking-time-panel .pt-tools label{min-width:0}.pt-pagination{align-items:flex-start;flex-direction:column}.pt-history-item dl{grid-template-columns:1fr;gap:4px}.pt-quote-row{font-size:11px}.pt-modal .modal-body{padding:16px}}
+
