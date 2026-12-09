@@ -140,6 +140,16 @@ test('Original overview cards, search filters and archive folder permissions',as
  const paid=await call('records/market?payment_status=Paid','GET',undefined,a);assert.equal(paid.data.count,1);
 });
 
+test('Admin announcements reach every staff module; inactive posts stay hidden',async()=>{
+ const post=await call('manage/announcements','POST',{title:'Staff notice <test>',message:'Please verify your shift.\nThank you.',status:'Active'},users.Admin);assert.equal(post.status,200);
+ const hidden=await call('manage/announcements','POST',{title:'Unpublished notice',message:'Hidden',status:'Inactive'},users.Admin);assert.equal(hidden.status,200);
+ assert.equal((await call('announcements')).status,401);
+ for(const module of ['Parking A','Parking B','Passenger Fee','Night Market','Bus Monitoring','Bus & Van Fee']){
+  const result=await call('announcements','GET',undefined,users[module]);assert.equal(result.status,200);assert.ok(result.data.announcements.some(a=>a.id===post.data.id));assert.ok(!result.data.announcements.some(a=>a.id===hidden.data.id));
+ }
+ await call('manage/announcements/'+post.data.id,'PUT',{title:'Staff notice <test>',message:'Updated notice',status:'Inactive'},users.Admin);
+ assert.ok(!(await call('announcements','GET',undefined,users['Parking A'])).data.announcements.some(a=>a.id===post.data.id));
+});
 test('Settings, logo, logout and inactivity',async()=>{
  const a=users.Admin;
  for(const data of[{section:'appearance',admin_appearance:'glass'},{section:'security',session_timeout:15},{section:'notifications',notify_staff_login:true,notify_staff_shift_end:true},{section:'terminal',terminal_name:'Terminal Management',terminal_address:'City',terminal_email:'admin@example.test'}])assert.equal((await call('settings','POST',data,a)).status,200);
