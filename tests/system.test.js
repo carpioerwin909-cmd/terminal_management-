@@ -37,8 +37,8 @@ test('Authentication, permissions, CSRF and temporary password gate',async()=>{
  assert.equal((await call('settings','POST',{section:'appearance',admin_appearance:'glass'},{...users.Admin,csrf:'bad'})).status,403);
  const created=await call('manage/staff','POST',{fullname:'Temporary Staff',username:'temporary',assigned_module:'Parking A',status:'Active'},users.Admin);assert.equal(created.status,200,JSON.stringify(created.data));
  const first=await call('login','POST',{username:'temporary',password:created.data.temporary_password});assert.equal(first.status,200);const session={cookie:first.headers.get('Set-Cookie').split(';')[0],csrf:first.data.csrf};
- assert.equal((await call('shift','POST',{},session)).status,428);
- assert.equal((await call('password','POST',{current_password:created.data.temporary_password,new_password:password,confirm_password:password},session)).status,200);
+ assert.equal((await call('shift','POST',{},session)).status,200);
+ assert.equal((await call('password','POST',{current_password:created.data.temporary_password,new_password:password,confirm_password:password},session)).status,403);
  assert.equal((await call('shift','POST',{},session)).status,200);
  assert.equal((await call('login','POST',{username:'test0',password:'wrong'})).status,401);
 });

@@ -55,7 +55,7 @@ export async function saveResource(env,user,resource,id,b){
  if(def.fields.includes('status')){if(!['Active','Inactive'].includes(b.status))fail(400,'Choose Active or Inactive.');v.status=b.status;}
  let temporaryPassword;
  if(resource==='staff'&&(!id||b.password)){
-  temporaryPassword=b.password||('Cloud!'+random(12));v.password=await passwordHash(temporaryPassword);v.must_change_password=1;if(existing)v.auth_version=(existing.auth_version||0)+1;
+  temporaryPassword=b.password||('Cloud!'+random(12));v.password=await passwordHash(temporaryPassword);v.must_change_password=0;if(existing)v.auth_version=(existing.auth_version||0)+1;
  }
  let command;
  if(id){command=stmt(env.DB,'UPDATE '+def.table+' SET '+Object.keys(v).map(k=>k+'=?').join(',')+' WHERE id=?',[...Object.values(v),id]);}

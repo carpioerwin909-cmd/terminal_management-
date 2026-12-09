@@ -22,7 +22,7 @@ export default{async fetch(request,env){
   if(path==='/api/logout'&&request.method==='POST'){await run(env.DB,'DELETE FROM sessions WHERE id=?',[ctx.session.id]);return json({ok:true},200,{'Set-Cookie':cookie('',env,0)});}
   if(path==='/api/me'&&request.method==='GET')return json({user:publicUser(ctx.user),csrf:ctx.session.csrf,settings:ctx.user.role==='Admin'?ctx.prefs:{},today:today()});
   if(path==='/api/password'&&request.method==='POST')return json(await changePassword(env,ctx,await body(request)));
-  if(ctx.user.must_change_password)fail(428,'Change your temporary password before using the system.');
+  if(ctx.user.role==='Admin'&&ctx.user.must_change_password)fail(428,'Change your temporary password before using the system.');
   if(path==='/api/catalog'&&request.method==='GET')return json(await catalog(env,ctx.user));
   if(path==='/api/shift'&&request.method==='POST')return json({shift:await ensureShift(env,ctx.user)});
   if(path==='/api/shift/end'&&request.method==='POST')return json(await endShift(env,ctx,await body(request)));

@@ -20,7 +20,7 @@ export async function login(request,env,body){
  if(user.role==='Staff'&&prefs.notify_staff_login!=='0')commands.push(stmt(env.DB,'INSERT INTO staff_login_notifications(staff_id,staff_name,assigned_module,logged_in_at,event_type) VALUES(?,?,?,?,?)',[user.id,user.fullname,user.assigned_module,now(),'login']));
  await env.DB.batch(commands);return{user:publicUser(user),csrf,cookie:cookie(token,env)};
 }
-export function publicUser(u){return{id:u.id,fullname:u.fullname,username:u.username,role:u.role,assigned_module:u.assigned_module,status:u.status,must_change_password:!!u.must_change_password};}
+export function publicUser(u){return{id:u.id,fullname:u.fullname,username:u.username,role:u.role,assigned_module:u.assigned_module,status:u.status,must_change_password:u.role==='Admin'&&!!u.must_change_password};}
 export async function authenticate(request,env){
  const match=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)terminal_session=([a-f0-9]{64})(?:;|$)/);if(!match)fail(401,'Please sign in.');
  const id=await sha(match[1]);const s=await one(env.DB,'SELECT s.*,u.fullname,u.username,u.role,u.assigned_module,u.status,u.password,u.must_change_password,u.auth_version AS current_auth_version FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id=?',[id]);
@@ -31,6 +31,7 @@ export async function authenticate(request,env){
 }
 export function csrf(request,session){const origin=request.headers.get('Origin');if(origin&&origin!==new URL(request.url).origin)fail(403,'Invalid request origin.');if(!same(request.headers.get('X-CSRF-Token'),session.csrf))fail(403,'Your form expired. Reload the page.');}
 export async function changePassword(env,ctx,body){
+ if(ctx.user.role!=='Admin')fail(403,'Only an administrator can change passwords. Contact your administrator.');
  if(!await verify(body.current_password||'',ctx.user.password))fail(400,'Current password is incorrect.');
  if(body.new_password!==body.confirm_password)fail(400,'The new passwords do not match.');
  const hash=await passwordHash(body.new_password);
