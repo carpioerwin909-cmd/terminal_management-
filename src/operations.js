@@ -120,7 +120,7 @@ export async function readNotifications(env,user,b){admin(user);const latest=awa
 }
 
 export async function archiveList(env,user,kind,url){
- admin(user);const s=spec(kind),parts=["(substr("+s.date+",1,10)<? OR admin_cleared=1)","voided_at IS NULL"],args=[today()];
+ admin(user);const s=spec(kind),parts=["voided_at IS NULL"],args=[];
  for(const [k,enabled]of[['area_id',kind==='parking'],['market_id',kind==='market']])if(enabled&&url.searchParams.get(k)){parts.push(k+'=?');args.push(integer(url.searchParams.get(k),k));}
  const where=parts.join(' AND '),day='substr('+s.date+',1,10)',page=integer(url.searchParams.get('page')||1,'page',1,1000000);
  const amount=s.amount?",COALESCE(SUM("+ (kind==='market'?"CASE WHEN payment_status='Paid' THEN amount_paid ELSE 0 END":s.amount)+"),0) total":",COALESCE(SUM(passenger_count),0) passengers";

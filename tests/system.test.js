@@ -102,6 +102,13 @@ test('Dashboard, reports, admin CRUD, invalid dates, escaping and integer cents'
  assert.equal((await call('manage/stalls/1','DELETE',{},a)).status,409);
  const rate=await call('manage/rates','POST',{area_id:1,vehicle_type:'Car',fee:'20.35'},a);assert.equal(rate.status,200,JSON.stringify(rate.data));assert.equal(sql.prepare('SELECT fee FROM parking_rates WHERE id=?').get(rate.data.id).fee,2035);
 });
+test('Every module exposes saved dates and archived records including today',async()=>{
+ for(const kind of ['parking','terminal','market','monitoring','busvan']){
+  const folders=await call('archives/'+kind,'GET',undefined,users.Admin);assert.equal(folders.status,200);assert.ok(folders.data.records.length>0,kind);
+  const date=folders.data.records[0].record_date;
+  const records=await call('records/'+kind+'?date='+date+'&archived=1','GET',undefined,users.Admin);assert.equal(records.status,200);assert.equal(records.data.count,folders.data.records[0].count,kind);
+ }
+});
 test('End shifts, reject late payments and notify admin once',async()=>{
  const s=users['Parking A'];let r=await call('shift/end','POST',{shift_id:s.shift.id},s);assert.equal(r.status,200,JSON.stringify(r.data));
  const shift=sql.prepare('SELECT * FROM shifts WHERE id=?').get(s.shift.id);assert.equal(shift.total_transactions,1);assert.equal(shift.total_collection,4000);assert.equal(shift.status,'Ended');
